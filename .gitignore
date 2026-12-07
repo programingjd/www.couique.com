@@ -2,3 +2,6 @@ br
 serve
 br.exe
 serve.exe
+split.exe
+/seagull/v.wasm
+/seagull/v.wasm.br

@@ -14,7 +14,46 @@
   <link rel="apple-touch-icon" href="./seagull/icons/256/ai.storyteller.vectorcraft.png">
 <script type="module">
 import init, * as bindings from './seagull/v.js';
-const wasm=await init({module_or_path:'./seagull/v.wasm'});
+const ctrl=new AbortController();
+const signal=ctrl.signal;
+const length=4;
+const responses=await Promise.all(Array.from({length},(_,i)=>fetch(new URL(`./seagull/v.${i}.wasm`, import.meta.url),{signal})));
+if(responses.some(resp=>!resp.ok)){
+  ctrl.abort();
+  throw new Error('failed to fetch WASM chunks');
+}
+const chunks=(async function*(){
+  for(const resp of responses){
+    const reader=resp.body.getReader();
+    try{
+      while(true){
+        const {value,done}=await reader.read();
+        if(done) break;
+        yield value;
+      }
+    }finally{
+      reader.releaseLock();
+    }
+  }
+})();
+const stream=new ReadableStream({
+  async pull(controller){
+    try{
+      const {value,done}=await chunks.next();
+      if(done) controller.close();
+      else controller.enqueue(value);
+    }catch(error){
+      ctrl.abort();
+      controller.error(error);
+    }
+  },
+  async cancel(reason){
+    ctrl.abort(reason);
+    await chunks.return?.();
+  }
+});
+const module_or_path=new Response(stream,{headers:{'content-type':'application/wasm'}});
+const wasm=await init({module_or_path});
 window.wasmBindings=bindings;
 dispatchEvent(new CustomEvent('TrunkApplicationStarted',{detail:{wasm}}));
 </script>
@@ -47,10 +86,34 @@ html,body{
     crossorigin="anonymous">
 <link
   rel="preload"
-  href="./seagull/v.wasm"
+  href="./seagull/v.0.wasm"
   crossorigin="anonymous"
   as="fetch"
   type="application/wasm">
+  <link
+    rel="preload"
+    href="./seagull/v.0.wasm"
+    crossorigin="anonymous"
+    as="fetch"
+    type="application/wasm">
+  <link
+    rel="preload"
+    href="./seagull/v.1.wasm"
+    crossorigin="anonymous"
+    as="fetch"
+    type="application/wasm">
+  <link
+    rel="preload"
+    href="./seagull/v.2.wasm"
+    crossorigin="anonymous"
+    as="fetch"
+    type="application/wasm">
+  <link
+    rel="preload"
+    href="./seagull/v.3.wasm"
+    crossorigin="anonymous"
+    as="fetch"
+    type="application/wasm">
 </head>
 <body>
   <canvas id="vectorcraft_canvas"></canvas>
