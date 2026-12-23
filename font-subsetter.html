@@ -21,7 +21,6 @@ body[data-font]{grid-template-rows:none;align-content:start}
 [hidden]{display:none!important}
 body[inert]:after{position:fixed;inset:0;z-index:9;background:rgba(40,40,40,.8);display:grid;place-items:center;animation:loop 1200ms linear 600ms infinite;content:'';font:800 4em monospace;font-style:normal}
 @keyframes loop{0%,100%{content:'⠋'}10%{content:"⠙"}20%{content:"⠹"}30%{content:"⠸"}40%{content:"⠼"}50%{content:"⠴"}60%{content:"⠦"}70%{content:"⠧"}80%{content:"⠇"}90%{content:"⠏"}}
-body.dragover>*{pointer-events:none}
 body.dragover:after{
   content:'';position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.75;--conic-bg-angle:0deg;animation:conic-bg-angle 4s infinite linear;
   background:conic-gradient(from var(--conic-bg-angle) at 125% 50%, #282828, #1f2b3a, #312837, #1f2b3a, #282828);
@@ -31,7 +30,8 @@ h1,h2{color:#daf;font-size:2rem;text-align:center;font-weight:900;font-stretch:1
 h2{color:#e45854;font-size:1.5rem}
 h3{font-size:1.25rem;font-weight:600;text-align:center;padding-bottom:.5em}
 h3 label{cursor:pointer}
-h3 input{margin-inline-end:.75em}
+/* in the middle of the line */
+h3 label>input[type=checkbox]{--size:max(13px,.52rem);font:inherit;width:var(--size);height:var(--size);vertical-align:top;margin-block:calc((1lh - var(--size))/2);margin-inline-end:.4em}
 h3 small{margin-inline-start:1em}
 small{font-size:.75em;font-weight:300;opacity:.67;white-space:nowrap;font-variant-numeric:tabular-nums}
 code,output,html input[type=number]{font-family:__cascadia_code__,monospace}
@@ -138,9 +138,10 @@ body:not([data-ready]) #preview{font-family:__font__;font-variation-settings:var
 /* characters */
 #characters-section{--cell:max(3.4em,38px);padding:0 2em;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5em}
 /* one line, or all of it when it has the focus */
-#selection{position:relative;height:2.75em}
-#selected{position:absolute;inset:0 0 auto;min-height:100%;padding:.6em 1.25em;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;unicode-bidi:bidi-override;font-family:__font__,__cascadia_code__;font-stretch:normal;font-variation-settings:var(--axes);background:#1c1c1c;border-radius:1em;outline:1px solid rgba(255,255,255,.25);cursor:text}
-#selected:focus{z-index:3;max-height:14em;overflow-y:auto;scrollbar-width:thin;white-space:normal;overflow-wrap:anywhere;outline-color:#ffc6ff;box-shadow:0 .5rem 2rem rgba(0,0,0,.6)}
+#selection{display:grid;grid-template-columns:minmax(0,1fr) auto;height:2.75em}
+#selection .list{position:relative}
+#selected{position:absolute;inset:0 0 auto;min-height:100%;padding:.6em 1.25em;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;unicode-bidi:bidi-override;font-family:__font__,__cascadia_code__;font-stretch:normal;font-variation-settings:var(--axes);background:#1c1c1c;border-radius:1em 0 0 1em;outline:1px solid rgba(255,255,255,.25);cursor:text}
+#selected:focus{z-index:3;border-end-end-radius:1em;max-height:14em;overflow-y:auto;scrollbar-width:thin;white-space:normal;overflow-wrap:anywhere;outline-color:#ffc6ff;box-shadow:0 .5rem 2rem rgba(0,0,0,.6)}
 .pickers{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5em 3em;font-size:.9em}
 .pickers fieldset{position:relative;padding-bottom:2.75em}
 .pickers>#languages-field{grid-column:1/-1}
@@ -175,13 +176,13 @@ textarea{flex:1;min-width:0;background:none;border:0;outline:none;resize:none;co
 .corner.top>button:first-child{padding:.25em .6em;align-content:center}
 /* the border is in the middle of the legend */
 .pickers .corner.top{--legend:1.26rem;border-radius:0 .9rem}
-.corner label.name{position:relative;color:#ffc6ff;border-inline-start:1px solid rgba(255,198,255,.35);cursor:text}
-.corner label.name{min-width:9ch}
-.corner label.name input::placeholder{color:#eee;opacity:.5;font-style:italic}
+label.name{position:relative;color:#ffc6ff;border-inline-start:1px solid rgba(255,198,255,.35);cursor:text}
+label.name{min-width:9ch}
+label.name input::placeholder{color:#eee;opacity:.5;font-style:italic}
 /* as wide as the text */
-.corner label.name:after{content:attr(data-value);visibility:hidden;white-space:pre}
-.corner label.name input{position:absolute;inset:0;width:100%;padding:inherit;background:none;border:0;outline:none;text-overflow:ellipsis;color:inherit;font:inherit;font-stretch:inherit}
-.corner label.name:focus-within{color:#fff;background:#1c1c1c;border-end-end-radius:0;border-start-end-radius:calc(.9rem - 2px)}
+label.name:after{content:attr(data-value);visibility:hidden;white-space:pre}
+label.name input{position:absolute;inset:0;width:100%;padding:inherit;background:none;border:0;outline:none;text-overflow:ellipsis;color:inherit;font:inherit;font-stretch:inherit}
+label.name:focus-within{color:#fff;background:#1c1c1c;border-end-end-radius:0;border-start-end-radius:calc(.9rem - 2px)}
 .menu{position:fixed;inset:auto;margin:0;padding:.35em 0;overflow:auto;scrollbar-width:thin;background:#1c1c1c;color:#eee;border:1px solid #ffc6ff;border-radius:.75em;box-shadow:0 .5rem 2rem rgba(0,0,0,.6);font-size:.9rem}
 .menu>div{display:flex}
 .corner .menu button{border:0;color:#eee;opacity:1;padding:.25em 1em;font-stretch:75%;text-align:start;white-space:nowrap}
@@ -192,6 +193,10 @@ textarea{flex:1;min-width:0;background:none;border:0;outline:none;resize:none;co
 .corner .menu button+button{padding-inline:.6em;align-content:center;color:#aaa}
 .corner .menu button+button:is(:hover,:focus-visible){color:#e45854}
 .corner .menu svg{width:.8em;height:.8em}
+/* saves the selected characters */
+.save{display:flex;font-size:.9rem;background:#1c1c1c;border-radius:0 1rem 1rem 0;outline:1px solid rgba(255,255,255,.25);overflow:hidden}
+.save label.name{display:grid;align-content:center;max-width:26ch;padding:0 1em;border:0;overflow:hidden;font-stretch:75%}
+.save label.name:focus-within{border-radius:0 calc(1rem - 1px) calc(1rem - 1px) 0;box-shadow:inset 0 0 0 1px #ffc6ff}
 [data-tip]:is(:hover,:focus-visible):after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + .75em);padding:.2em .75em;background:#1c1c1c;color:#eee;border:1px solid #ffc6ff;border-radius:.5em;white-space:nowrap;pointer-events:none}
 .block{padding-block:1em;scroll-margin-top:calc(var(--panel) + 2rem)}
 .block p{text-align:center;padding-bottom:.75em;font-weight:300;font-size:.9em;opacity:.67}
@@ -225,13 +230,13 @@ textarea{flex:1;min-width:0;background:none;border:0;outline:none;resize:none;co
 #zoom .codes{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25em;font-size:.85rem}
 #zoom em{font-size:.85rem;font-style:italic;font-weight:300;color:#ccc}
 #zoom em.kept{color:#ffc6ff}
-#zoom.hint{min-width:0;padding:.2rem .75rem;border-radius:.5rem;font-size:.85rem}
+#zoom.hint{min-width:0;max-height:calc(100vh - 1rem);overflow:hidden;overflow-wrap:anywhere;padding:.2rem .75rem;border-radius:.5rem;font-size:.85rem}
 /* result */
-.bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5em 1.5em;justify-content:center;align-items:baseline;padding:.75em 1em;background:#282828;border-top:2px solid rgba(255,255,255,.1)}
+.bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5em 1.1em;justify-content:center;align-items:baseline;padding:.75em 1em;background:#282828;border-top:2px solid rgba(255,255,255,.1)}
 .bar i{opacity:.67;font-weight:300}.bar b{font-weight:600;color:#ffc6ff}
 .bar span{font-variant-numeric:tabular-nums}
-.bar a+button{margin-inline-start:1em}
-a[download]:not([href]),a[download]:not([href])+button{visibility:hidden}
+.bar a~button{margin-inline-start:.6em}
+a[download]:not([href]),a[download]:not([href])~button{visibility:hidden}
 .spinner{display:inline-block;width:1em;height:1em;vertical-align:-.1em;border-radius:50%;border:2px solid rgba(200,200,200,.3);border-top-color:rgb(200,200,200);animation:spin 1s ease-in-out infinite}
 body:not([data-busy]) .spinner{visibility:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -277,7 +282,7 @@ A very bad quack might jinx zippy fowls; 0123456789</div>
   </section>
   <section id="characters-section">
     <h2>Characters</h2>
-    <div id="selection"><div id="selected" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Selected characters"></div></div>
+    <div id="selection"><div class="list"><div id="selected" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Selected characters"></div></div><div class="save"><label class="name" data-hint="name the characters to save them as additions"><input placeholder="Save as" aria-label="Name of the characters" maxlength="60" spellcheck="false" autocomplete="off"></label></div></div>
     <div class="pickers">
       <fieldset id="sets-field"><legend>Sets</legend>
         <div id="sets"></div>
@@ -285,7 +290,7 @@ A very bad quack might jinx zippy fowls; 0123456789</div>
       </fieldset>
       <fieldset id="text-field"><legend>Additions</legend>
         <div class="half">
-          <textarea id="additions" placeholder="characters or U+20-7E" aria-label="Characters to add" spellcheck="false" autocomplete="off"></textarea>
+          <textarea id="additions" placeholder="characters, U+20-7E, or drop a text file" aria-label="Characters to add" spellcheck="false" autocomplete="off"></textarea>
           <em class="missing"></em>
           <div class="corner top" id="saved-additions"><button></button><label class="name" data-hint="name the additions to save them"><input placeholder="Name" aria-label="Name of the additions" maxlength="60" spellcheck="false" autocomplete="off"></label><div class="menu" id="saved-additions-menu" popover></div></div>
           <div class="corner"><button data-clear="additions" data-tip="clear" aria-label="clear the additions"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
@@ -311,7 +316,7 @@ A very bad quack might jinx zippy fowls; 0123456789</div>
     <span><i>characters</i> <span data-stat="characters"></span></span>
     <span><i>glyphs</i> <span data-stat="glyphs"></span></span>
     <label class="hinting"><input type="checkbox" id="hinting" checked>hinting</label><label><input type="checkbox" id="license" checked>license</label>
-    <span><a download>Download</a> <button class="link" id="download-css">Download as CSS</button> <span class="spinner"></span></span>
+    <span><a download>Download</a> <button class="link" id="download-css">Download as CSS</button> <button class="link" id="test-page">Test page</button> <span class="spinner"></span></span>
   </section>
 </main>
 <div id="zoom" hidden aria-hidden="true"></div>
@@ -561,7 +566,8 @@ const zoomFeature=row=>{
   showZoom(row,[list.length?el('div',{class:'glyph list'},sample(0),el('span',{class:'arrow'},'→'),sample(1)):null,
     el('strong',{},name),el('span',{class:'codes'},el('code',{},tag))],$('#modifiers'));
 };
-const zoomHint=it=>showZoom(it,[el('span',{},it.dataset.hint)]);
+const zoomHint=it=>showZoom(it,[el('span',{},it.dataset.hint??it.textContent)]);
+const notInFont=(count,list)=>`${formatNumber(count)} char${count>1?'s':''} not in the font: ${list}`;
 const zoomSet=label=>{
   const {name,codepoints,missing}=pickers.get(label)();
   const list=codepoints.slice(0,120).map(it=>String.fromCodePoint(it));
@@ -569,14 +575,15 @@ const zoomSet=label=>{
   showZoom(label,[text?el('div',{class:'glyph list'},`${list.join(' ')}${codepoints.length>list.length?' …':''}`):null,
     el('strong',{},name),
     el('em',{},`${formatNumber(codepoints.length)} character${codepoints.length>1?'s':''}, ${formatNumber(codepoints.filter(it=>state.selected.has(it)).length)} kept`),
-    missing.length?el('em',{},`not in the font: ${missing.map(it=>String.fromCodePoint(it)).join(' ')}`):null
+    missing.length?el('em',{},notInFont(missing.length,missing.map(it=>String.fromCodePoint(it)).join(' '))):null
   ]);
 };
-const zoomTargets=[['[data-hint]',zoomHint],['.cell:not([data-missing])',zoomCell],['.feature',zoomFeature],['[data-set]',zoomSet]];
+const zoomTargets=[['[data-hint],.missing',zoomHint],['.cell:not([data-missing])',zoomCell],['.feature',zoomFeature],['[data-set]',zoomSet]];
 const updateZoom=target=>{
   for(const [selector,show] of zoomTargets){
     const it=target.closest?.(selector);
-    if(!it) continue;
+    // the hint of the missing characters is only for the ones that are cut
+    if(!it||it.matches('.missing')&&it.scrollWidth<=it.clientWidth) continue;
     if(it===zoomed) return;
     zoom.classList.toggle('hint',show===zoomHint);
     return show(it);
@@ -614,6 +621,7 @@ const refresh=()=>{
   showSelected();
   if(zoomed?.matches('.cell')) zoomCell(zoomed);
   else if(zoomed?.matches('[data-set]')) zoomSet(zoomed);
+  else if(zoomed?.matches('.missing')) hideZoom();
 };
 /** Selected by a set, a language, a table or the additions. */
 const isWanted=it=>state.base.has(it)||state.additions.has(it);
@@ -621,9 +629,9 @@ const applySelection=()=>{
   state.selected=new Set([...state.supported].filter(it=>isWanted(it)&&!state.exclusions.has(it)));
   // a font can't be empty
   if(!state.selected.size&&state.supported.has(0x20)) state.selected.add(0x20);
-  $('.missing').textContent=[...state.additions].some(it=>!state.supported.has(it))?
-    `not in the font: ${format([...state.additions].filter(it=>!state.supported.has(it)))}`:'';
-  savedTexts.forEach(it=>it.changed());
+  const missing=[...state.additions].filter(it=>!state.supported.has(it));
+  $('.missing').textContent=missing.length?notInFont(missing.length,format(missing)):'';
+  allSaved.forEach(it=>it.changed());
   refresh();
   change();
 };
@@ -641,29 +649,17 @@ const readText={
   exclusions:text=>parse(text.replace(/(U\+[0-9A-F?]+(?:-(?:U\+)?[0-9A-F]+)?)\s+/gi,'$1,').replace(/\s/g,''))
 };
 
-/* saved additions and exclusions */
+/* saved characters */
 
 const icons={
   save:'<svg viewBox="0 0 16 16"><path d="M2.5 2.5h8.5l2.5 2.5v8.5h-11zM5 2.5v3.5h5v-3.5M4.5 13.5v-4.5h7v4.5"/></svg>',
   list:'<svg viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>'
 };
-/**
- * Named versions of a text field. They are saved in the browser, and updated when the text changes.
- * @param {'additions'|'exclusions'} field
- */
-const savedText=field=>{
+/** List of named texts, saved in the browser. */
+const savedList=field=>{
   const key=`font-subsetter-${field}`;
-  const corner=$(`#saved-${field}`);
-  const button=$('button',corner);
-  const input=$('input',corner);
-  const area=$(`#${field}`);
-  /** Name of the current one, null when it's not saved. */
-  let current=null;
-  /** What is saved, to know when it changes. */
-  let last='';
-  /** What was there before a saved one was selected. */
-  let unsaved='';
-  let timer=null;
+  const listeners=[];
+  const notify=removed=>listeners.forEach(it=>it(removed));
   /** @return {{name:string,text:string}[]} */
   const load=()=>{
     try{
@@ -673,83 +669,85 @@ const savedText=field=>{
       return [];
     }
   };
-  const show=()=>{
-    input.value=current??'';
-    input.parentElement.dataset.value=current??input.placeholder;
-    // there's nothing to choose from at first
-    const empty=!load().length;
-    button.innerHTML=empty?icons.save:icons.list;
-    button.setAttribute('aria-label',empty?`save the ${field}`:`saved ${field}`);
-    if(empty) button.removeAttribute('popovertarget');
-    else button.setAttribute('popovertarget',`saved-${field}-menu`);
-  };
-  const store=list=>{
+  const store=(list,removed)=>{
     try{
       localStorage.setItem(key,JSON.stringify(list));
     }catch(e){
       fail(e);
     }
+    notify(removed);
+  };
+  // another tab
+  addEventListener('storage',e=>{
+    if(e.key===key) notify();
+  });
+  return {
+    load,
+    find:name=>load().find(it=>it.name===name),
+    save:(name,text)=>{
+      const list=load();
+      const index=list.findIndex(it=>it.name===name);
+      list.splice(index<0?list.length:index,1,{name,text});
+      store(list);
+    },
+    remove:name=>store(load().filter(it=>it.name!==name),name),
+    listen:it=>listeners.push(it)
+  };
+};
+/**
+ * Field with the name of a text. The text is saved when it gets a name, and each time it changes after that.
+ * @param {HTMLInputElement} input
+ * @param {ReturnType<typeof savedList>} list
+ * @param {()=>string} read
+ */
+const nameField=(input,list,read)=>{
+  /** null when it's not saved. */
+  let current=null;
+  /** What is saved, to know when it changes. */
+  let last='';
+  let timer=null;
+  const show=()=>{
+    input.value=current??'';
+    input.parentElement.dataset.value=current??input.placeholder;
   };
   const cancel=()=>{
     clearTimeout(timer);
     timer=null;
   };
-  const save=()=>{
+  let pending='';
+  const save=text=>{
     cancel();
-    last=area.value;
-    const list=load();
-    const index=list.findIndex(({name})=>name===current);
-    list.splice(index<0?list.length:index,1,{name:current,text:last});
-    store(list);
+    last=text;
+    list.save(current,text);
   };
+  // not the current text, it might already be another one
   const flush=()=>{
-    if(timer!==null) save();
+    if(timer!==null) save(pending);
   };
-  /** The text stays, but it's not the saved one anymore. */
-  const release=()=>{
+  /** Changes the name of what is there, without saving it. */
+  const select=(name,text)=>{
     flush();
-    current=null;
-    unsaved='';
+    current=name;
+    last=text;
     show();
   };
   const rename=name=>{
     name=name.trim();
     if(name===(current??'')) return show();
-    if(load().some(it=>it.name===name)){
+    if(list.find(name)){
       show();
       return fail(`“${name}” already exists.`);
     }
     // the previous one is still in the list
-    release();
-    if(name){
-      current=name;
-      save();
+    select(name||null,'');
+    if(name) save(read());
+  };
+  list.listen(removed=>{
+    if(removed!==undefined&&removed===current){
+      cancel();
+      current=null;
     }
-    show();
-  };
-  const pick=it=>{
-    if((it?.name??null)===current) return;
-    flush();
-    if(current===null) unsaved=area.value;
-    current=it?.name??null;
-    last=area.value=it?.text??unsaved;
-    show();
-    state[field]=new Set(readText[field](last));
-    applySelection();
-  };
-  const remove=name=>{
-    if(name===current) cancel();
-    store(load().filter(it=>it.name!==name));
-    if(name===current) release();
-    else show();
-    if(!load().length) $('.menu',corner).hidePopover();
-  };
-  dropdown(corner.id,()=>[
-    {name:(current===null?area.value:unsaved)?'Unsaved':'New',link:true,current:current===null,pick:()=>pick(null)},
-    ...load().map(it=>({name:it.name,current:it.name===current,pick:()=>pick(it),remove:()=>remove(it.name)}))
-  ]);
-  button.addEventListener('click',()=>{
-    if(!button.hasAttribute('popovertarget')) input.focus();
+    if(document.activeElement!==input) show();
   });
   input.addEventListener('focus',()=>input.select());
   input.addEventListener('mousedown',e=>{
@@ -770,20 +768,80 @@ const savedText=field=>{
     if(e.key==='Escape'||e.key==='Enter') input.blur();
   });
   addEventListener('pagehide',flush);
-  // another tab
-  addEventListener('storage',e=>{
-    if(e.key===key&&document.activeElement!==input) show();
-  });
   show();
-  const changed=()=>{
-    if(current===null||area.value===last) return;
-    cancel();
-    timer=setTimeout(save,400);
+  return {
+    get current(){
+      return current;
+    },
+    select,
+    /** What is there is not the saved one anymore. */
+    release:()=>select(null,''),
+    changed:()=>{
+      if(current===null) return;
+      cancel();
+      pending=read();
+      if(pending!==last) timer=setTimeout(flush,400);
+    }
   };
-  return {release,changed};
 };
-const savedTexts=['additions','exclusions'].map(savedText);
-const releaseTexts=()=>savedTexts.forEach(it=>it.release());
+const lists={additions:savedList('additions'),exclusions:savedList('exclusions')};
+/** All the selected characters can be saved as additions too. */
+const savedSelection=nameField($('.save input'),lists.additions,()=>format(state.selected));
+/** @param {'additions'|'exclusions'} field */
+const savedText=field=>{
+  const list=lists[field];
+  const corner=$(`#saved-${field}`);
+  const button=$('button',corner);
+  const input=$('input',corner);
+  const area=$(`#${field}`);
+  const name=nameField(input,list,()=>area.value);
+  /** What was there before a saved one was selected. */
+  let unsaved='';
+  const showButton=()=>{
+    // there's nothing to choose from at first
+    const empty=!list.load().length;
+    button.innerHTML=empty?icons.save:icons.list;
+    button.setAttribute('aria-label',empty?`save the ${field}`:`saved ${field}`);
+    if(empty) button.removeAttribute('popovertarget');
+    else button.setAttribute('popovertarget',`saved-${field}-menu`);
+  };
+  const pick=picked=>{
+    if(picked===name.current) return;
+    // the characters are going to be replaced
+    if(field==='additions') savedSelection.release();
+    if(name.current===null) unsaved=area.value;
+    const text=picked===null?unsaved:list.find(picked)?.text??'';
+    name.select(picked,text);
+    area.value=text;
+    state[field]=new Set(readText[field](text));
+    applySelection();
+  };
+  dropdown(corner.id,()=>[
+    {name:(name.current===null?area.value:unsaved)?'Unsaved':'New',link:true,current:name.current===null,pick:()=>pick(null)},
+    ...list.load().map(it=>({name:it.name,current:it.name===name.current,pick:()=>pick(it.name),remove:()=>{
+      if(it.name===name.current) unsaved='';
+      list.remove(it.name);
+      if(!list.load().length) $('.menu',corner).hidePopover();
+    }}))
+  ]);
+  button.addEventListener('click',()=>{
+    if(!button.hasAttribute('popovertarget')) input.focus();
+  });
+  input.addEventListener('change',()=>unsaved='');
+  list.listen(showButton);
+  showButton();
+  return {
+    changed:name.changed,
+    release:()=>{
+      name.release();
+      unsaved='';
+    }
+  };
+};
+const savedTexts={additions:savedText('additions'),exclusions:savedText('exclusions')};
+const allSaved=[...Object.values(savedTexts),savedSelection];
+/** The next changes are not edits of the saved ones. */
+const releaseSaved=()=>allSaved.forEach(it=>it.release());
 
 /** Changes characters one by one, which has the priority over the text fields. */
 const pickCharacters=(ids,on)=>{
@@ -812,11 +870,13 @@ const groups={sets:[]};
 /** Supported letters of the languages of the font. @type {Record<string,{lower:number[],both:number[]}>} */
 let letters={};
 const lettersOf=name=>letters[name][state.lowercase.has(name)?'lower':'both'];
+/** Letters of the languages that are checked. */
+const languageLetters=()=>new Set([...state.languages].flatMap(lettersOf));
 const setLanguages=(names,on)=>{
   toggle(state.languages,names,on);
   if(on) return select(names.flatMap(lettersOf),true);
   // the other languages keep their letters
-  const needed=new Set([...state.languages].flatMap(lettersOf));
+  const needed=languageLetters();
   select(names.flatMap(it=>letters[it].both).filter(it=>!needed.has(it)),false);
 };
 const showPickers=()=>{
@@ -853,9 +913,13 @@ const showPickers=()=>{
   }
   const names=Object.keys(letters);
   state.languages=new Set(names);
+  let needed;
+  updatePickers.push(()=>needed=languageLetters());
+  // the letters that are only there for the other languages don't count
+  const isShown=name=>state.languages.has(name)||lettersOf(name).some(it=>state.additions.has(it)||state.base.has(it)&&!needed.has(it));
   $('#languages').replaceChildren(...names.map(name=>{
     const checkbox=el('input',{type:'checkbox',change:()=>
-      setLanguages([name],!state.languages.has(name)||!lettersOf(name).every(isWanted))
+      setLanguages([name],!isShown(name)||!lettersOf(name).every(isWanted))
     });
     const label=el('label',{'data-set':'',class:missing[name].length?'incomplete':null},checkbox,name);
     pickers.set(label,()=>{
@@ -871,9 +935,9 @@ const showPickers=()=>{
     }}):null;
     updatePickers.push(()=>{
       const list=lettersOf(name);
-      const n=state.languages.has(name)?list.reduce((n,it)=>n+state.selected.has(it),0):0;
+      const n=isShown(name)?list.reduce((n,it)=>n+state.selected.has(it),0):0;
       checkbox.checked=n===list.length;
-      // selected, but some of the letters are excluded
+      // some of the letters are excluded, or it's not selected and only some of them are in the additions
       checkbox.indeterminate=n>0&&n<list.length;
       if(lowercase) lowercase.checked=state.lowercase.has(name);
     });
@@ -888,7 +952,7 @@ const showPickers=()=>{
       $(`[data-clear=${name}]`).setAttribute('aria-pressed',none);
     };
     pressed('sets',groups.sets.every(isWanted),!groups.sets.some(isWanted));
-    pressed('languages',state.languages.size===names.length&&names.every(it=>lettersOf(it).every(isWanted)),!state.languages.size);
+    pressed('languages',state.languages.size===names.length&&names.every(it=>lettersOf(it).every(isWanted)),!names.some(isShown));
   });
 };
 
@@ -1450,9 +1514,21 @@ const styleOf=sfnt=>{
   }
   return {weight:400,width:100,style:'normal'};
 };
-/** @param {string} [src] the font is embedded by default */
+/**
+ * @param {string} [src] the font is embedded by default
+ * @return {Promise<{
+ *   css:string,preview:string[],
+ *   axes:{tag:string,name:string,min:number,max:number,value:number}[],
+ *   features:{tag:string,name:string,value:0|1}[]
+ * }>} css rule, declarations to get the same result as the preview, and what can still be changed.
+ *   The declarations use css variables: --a-tag for the axes, and --f-tag for the features
+ */
 const fontFace=async src=>{
   const {subset,info:{family_name:family}}=state;
+  const current=Object.fromEntries(subset.axes.map(({tag})=>{
+    const {value}=state.axes[tag];
+    return [tag,state.scales[tag]?mapValue(value,...state.scales[tag]):value];
+  }));
   const frozen=Object.fromEntries(Object.entries(state.axes).filter(([,it])=>it.pin!==null).map(([tag,it])=>[tag,toDisplay(tag,it.pin)]));
   // only what is left in the subset
   const written=await openFont(subset.font);
@@ -1472,9 +1548,11 @@ const fontFace=async src=>{
   const others=subset.axes.filter(({tag})=>/^\w+$/.test(tag)&&!described.has(tag));
   const features=written.info.features.filter(({tag,kind})=>/^\w+$/.test(tag)&&kind!=='required');
   const stretch=values(width??[font.width],'%');
-  return [
+  // it can be in a style element
+  const name=`'${family.trim().replace(/\s+/g,' ').replace(/['\\]/g,'\\$&').replaceAll('<','\\3c ')}'`;
+  const css=[
     '@font-face{',
-    `  font-family:'${family.trim().replace(/\s+/g,' ').replace(/['\\]/g,'\\$&')}';`,
+    `  font-family:${name};`,
     `  font-weight:${values(weight??[font.weight])};`,
     ...stretch==='100%'?[]:[`  font-stretch:${stretch};`],
     `  font-style:${style};`,
@@ -1486,16 +1564,118 @@ const fontFace=async src=>{
     `  src:url(${src?JSON.stringify(src):`data:font/woff2;base64,${await base64(subset.font)}`}) format("woff2");`,
     '}',''
   ].join('\n');
+  // the values that can still be changed are css variables
+  const axes=subset.axes.filter(({tag,min,max})=>/^\w+$/.test(tag)&&round(min)<round(max)).map(({tag,min,max})=>
+    ({tag,name:axisInfo(tag).name,min:round(min),max:round(max),value:round(clamp(current[tag],min,max))}));
+  const valueOf=(tag,value)=>axes.some(it=>it.tag===tag)?`var(--a-${tag})`:round(value);
+  const preview=[
+    `font-family:${name},monospace;`,
+    `font-weight:${valueOf('wght',weight?.[0]??font.weight)};`,
+    `font-stretch:calc(${valueOf('wdth',width?.[0]??font.width)}*1%);`,
+    `font-style:${slant?.some(it=>round(it)!==0)?`oblique calc(${valueOf('slnt',-slant[0])}*-1deg)`:style};`,
+    ...others.length?[`font-variation-settings:${others.map(({tag,min})=>`"${tag}" ${valueOf(tag,min)}`).join(',')};`]:[],
+    ...features.length?[`font-feature-settings:${features.map(({tag})=>`"${tag}" var(--f-${tag})`).join(',')};`]:[]
+  ];
+  return {css,preview,axes,features:features.map(({tag,name,kind})=>({tag,name,value:kind==='default'?1:0}))};
 };
 /** @return {Promise<string>} name of the file */
 const downloadCss=async()=>{
   await settled();
   if(!state.subset) throw new Error('There is no subset.');
   const name=$('a[download]').download.replace(/woff2$/,'css');
-  const href=URL.createObjectURL(new Blob([await fontFace()],{type:'text/css'}));
+  const href=URL.createObjectURL(new Blob([(await fontFace()).css],{type:'text/css'}));
   el('a',{href,download:name}).click();
   setTimeout(()=>URL.revokeObjectURL(href),60000);
   return name;
+};
+/** Line breaks can be elements, and innerText isn't the same in all the browsers. */
+const previewText=()=>{
+  const it=$('#preview').cloneNode(true);
+  $$('br',it).forEach(it=>it.replaceWith('\n'));
+  return it.textContent;
+};
+/** Page that uses the css, with the text of the preview, and what can still be changed in the subset. */
+const testHtml=async()=>{
+  const {css,preview,axes,features}=await fontFace();
+  const {value:size,min,max}=$('#size');
+  const escape=text=>`${text}`.replace(/[&<"]/g,it=>`&#${it.charCodeAt(0)};`);
+  // the names of the inputs are the names of the css variables
+  const slider=(name,min,max,value)=>`<input type="range" name="${name}" min="${min}" max="${max}" step="${name==='size'?1:'any'}" value="${value}" autocomplete="off">`;
+  const panels=[
+    ['Axes','axes',axes.map(({tag,name,min,max,value})=>
+      `<label><span>${escape(name)} <code>${tag}</code></span><i>${min}</i>${slider(`a-${tag}`,min,max,value)}<i>${max}</i><output>${value}</output></label>`
+    )],
+    ['Features','features',features.map(({tag,name,value})=>
+      `<label><input type="checkbox" name="f-${tag}"${value?' checked':''} autocomplete="off"><code>${tag}</code> ${escape(name)}</label>`
+    )]
+  ].filter(([,,list])=>list.length).map(([title,name,list])=>`<fieldset class="${name}"><legend>${title}</legend><div>\n${list.join('\n')}\n</div></fieldset>`);
+  const variables=[['size',size],...axes.map(({tag,value})=>[`a-${tag}`,value]),...features.map(({tag,value})=>[`f-${tag}`,value])];
+  const script=`addEventListener('input',({target:it})=>{
+  // not when the text is edited
+  if(!it.matches('input')) return;
+  let value=it.type==='checkbox'?Number(it.checked):it.valueAsNumber;
+  if(it.step==='any'&&value>it.min&&value<it.max){
+    const span=it.max-it.min;
+    const digits=span>20?1:span>2?10:100;
+    value=Math.min(it.max,Math.max(it.min,Math.round(value*digits)/digits));
+  }
+  document.body.style.setProperty('--'+it.name,value);
+  const output=it.parentElement.querySelector('output');
+  if(output) output.value=value;
+});`;
+  return [
+    '<!DOCTYPE html>','<html>','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',
+    `<title>${escape(state.info.family_name)}</title>`,'<style>',css.trimEnd(),
+    // same sizes as the preview
+    'html{color-scheme:light dark;font-size:clamp(7.5pt,calc(4pt + 1vw),36pt)}',
+    ['body{',...preview,'font-size:calc(var(--size)*.02rem);','line-height:1.3;','min-height:100vh;','margin:0;','display:grid;','grid-template:auto 1fr auto/minmax(0,1fr);'
+    ].join('\n  ')+'\n}',
+    // the whole area can be clicked
+    'main{padding:2rem;align-content:safe center;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}',
+    'header,.size{position:sticky;z-index:1;background:Canvas;font:1rem/1.4 system-ui,sans-serif;font-variation-settings:normal;font-feature-settings:normal;white-space:nowrap}',
+    'header{top:0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;text-align:start;font-size:.85rem}',
+    'header:not(:empty){padding:.5rem 2rem 1rem;border-bottom:1px solid rgba(128,128,128,.4)}',
+    'fieldset{flex:1 1 24rem;box-sizing:border-box;min-width:0;margin:0;padding:.25rem 0 .75rem;border:1px solid #c9c;border-radius:.75rem}',
+    'legend{margin-inline-start:.75rem;padding:0 .5rem}',
+    'fieldset>div{max-height:30vh;overflow:auto;scrollbar-width:thin;padding:0 1.25rem}',
+    '.axes label{display:grid;grid-template-columns:minmax(0,1fr) 6ch minmax(4rem,2fr) 6ch 6ch;align-items:center;gap:.5rem;padding-block:.15rem}',
+    '.axes :is(i,output){text-align:center;font-style:normal}',
+    '.axes i{opacity:.6}',
+    '.features>div{columns:13.5rem;column-gap:2rem}',
+    '.features label{display:block;break-inside:avoid;padding-block:.15rem;cursor:pointer}',
+    'span,.features label{overflow:hidden;text-overflow:ellipsis}',
+    'code{font-size:.9em;color:light-dark(#275,#caffbf)}',
+    '.size{bottom:0;display:flex;justify-content:center;align-items:center;gap:1rem;padding:.75rem;border-top:1px solid rgba(128,128,128,.4)}',
+    'input{margin:0;accent-color:#c9c;cursor:pointer}',
+    'input[type=range]{width:100%;min-width:0}',
+    'input[type=checkbox]{margin-inline-end:.5rem;vertical-align:-.1em}',
+    '.size input{width:min(24rem,50vw)}',
+    'output{font-variant-numeric:tabular-nums}',
+    '.size output{min-width:5ch;text-align:start}',
+    '.size output:after{content:"%"}',
+    // there wouldn't be enough space left for the text
+    '@media(max-width:700px){header{position:static}}',
+    '</style>','</head>',
+    [`<body style="${variables.map(([name,value])=>`--${name}:${value}`).join(';')}">`,`<header>${panels.join('')}</header>`,
+      `<main contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Text">${escape(previewText().trimEnd())}</main>`,`<label class="size">size ${slider('size',min,max,size)}<output>${size}</output></label>`,
+      // the attributes of the event handlers are blocked by the security policy of the site
+      `<script>${script}</scr`+'ipt>','</body>','</html>'].join('\n')
+  ].join('\n');
+};
+/** Opens the page in a new tab. */
+const testPage=async()=>{
+  // it would be blocked after waiting for the subset
+  const tab=window.open('');
+  if(!tab) throw new Error('The new tab was blocked by the browser.');
+  try{
+    await settled();
+    if(!state.subset) throw new Error('There is no subset.');
+    // not revoked, so that the tab can be reloaded
+    tab.location.replace(URL.createObjectURL(new Blob([await testHtml()],{type:'text/html'})));
+  }catch(e){
+    tab.close();
+    throw e;
+  }
 };
 const setOptions=changes=>{
   for(const name of ['hinting','license']){
@@ -1537,7 +1717,7 @@ const open=async(blob,name=blob?.name)=>{
     Object.assign(state,{
       info,supported:new Set(supported),base:new Set(supported),additions:new Set(),exclusions:new Set(),languages:new Set(),lowercase:new Set(),selected:new Set(supported),glyphs:new Set(),axes:{},features:{},scales:{}
     });
-    releaseTexts();
+    releaseSaved();
     clearSubset();
     document.body.removeAttribute('data-ready');
     document.body.setAttribute('data-font','');
@@ -1561,6 +1741,36 @@ const open=async(blob,name=blob?.name)=>{
     clearTimeout(spinner);
     if(opening.signal===signal) document.body.removeAttribute('inert');
   }
+};
+const isText=({type,name})=>type==='text/plain'||/\.txt$/i.test(name);
+const decode=bytes=>{
+  const [a,b]=bytes;
+  const encoding=a===0xff&&b===0xfe?'utf-16le':a===0xfe&&b===0xff?'utf-16be':'utf-8';
+  try{
+    return new TextDecoder(encoding,{fatal:true}).decode(bytes);
+  }catch{
+    throw new Error('The text has to be encoded in UTF-8.');
+  }
+};
+/** Only keeps the characters of the files, as additions. */
+const addTexts=async files=>{
+  if(!state.info) throw new Error('Open a font first.');
+  const texts=await Promise.all(files.map(async it=>decode(new Uint8Array(await it.arrayBuffer()))));
+  const list=[...new Set(texts.flatMap(it=>[...new Set(it)]))].map(it=>it.codePointAt(0)).filter(it=>it>=0x20&&!(it>=0x7f&&it<0xa0)&&it!==0xfeff);
+  if(!list.length) throw new Error('There are no characters in the file.');
+  savedTexts.additions.release();
+  savedSelection.release();
+  state.base.clear();
+  state.languages.clear();
+  setText('additions',list);
+  applySelection();
+  $('#text-field').scrollIntoView({block:'center'});
+};
+const openFiles=async files=>{
+  const other=files.find(it=>!isText(it));
+  const done=!other||await open(other);
+  const texts=files.filter(isText);
+  if(done&&texts.length) await addTexts(texts);
 };
 const examples=['asap-full','recursive-full','barlow-full','cascadia_code-full'];
 const load=async(url,name)=>{
@@ -1587,6 +1797,9 @@ $('#all-features').addEventListener('click',({target:{value}})=>{
 });
 $$('[data-all],[data-clear]').forEach(it=>it.addEventListener('click',()=>{
   const {all,clear}=it.dataset;
+  // the saved ones are kept as they are
+  if(clear) savedSelection.release();
+  savedTexts[clear]?.release();
   if(all==='languages'||clear==='languages') return setLanguages(Object.keys(letters),Boolean(all));
   if(groups[all??clear]) return select(groups[all??clear],Boolean(all));
   setText(clear,[]);
@@ -1600,16 +1813,17 @@ $('#exclusions').addEventListener('input',e=>{
   state.exclusions=new Set(readText.exclusions(e.target.value));
   applySelection();
 });
+$('#test-page').addEventListener('click',()=>testPage().catch(fail));
 $('#download-css').addEventListener('click',e=>{
   const button=e.currentTarget;
   button.disabled=true;
   downloadCss().catch(fail).finally(()=>button.disabled=false);
 });
 $('#use-preview').addEventListener('click',()=>{
-  const list=codepointsOf($('#preview').innerText).filter(it=>it>=0x20);
+  const list=codepointsOf(previewText()).filter(it=>it>=0x20);
   if(!list.length) return;
   // it's not an edit of the saved ones
-  releaseTexts();
+  releaseSaved();
   state.base.clear();
   state.languages.clear();
   setText('exclusions',[]);
@@ -1649,23 +1863,23 @@ $('#file').addEventListener('change',e=>{
   e.target.value='';
 });
 const body=document.body;
-['dragenter','dragleave','drop'].forEach(type=>body.addEventListener(type,e=>{
-  if(type==='drop'&&!e.dataTransfer.files.length) return;
-  e.preventDefault();e.stopPropagation();
-  body.classList.remove('dragover');
-}));
-body.addEventListener('dragover',e=>{
+/** The last element that was entered, which happens before the previous one is left. */
+let entered=null;
+const dragging=on=>body.classList.toggle('dragover',on);
+['dragenter','dragover','dragleave','drop'].forEach(type=>body.addEventListener(type,e=>{
   if(!e.dataTransfer.types.includes('Files')) return;
   e.preventDefault();e.stopPropagation();
-  e.dataTransfer.dropEffect='copy';
-  body.classList.add('dragover');
-});
-body.addEventListener('drop',e=>open(e.dataTransfer.files[0]));
+  if(type==='dragenter') entered=e.target;
+  if(type==='dragover') e.dataTransfer.dropEffect='copy';
+  if(type==='drop'||type==='dragleave'&&e.target===entered) entered=null;
+  dragging(entered!==null);
+}));
+body.addEventListener('drop',e=>openFiles([...e.dataTransfer.files]).catch(fail));
 addEventListener('paste',e=>{
-  const file=e.clipboardData.files[0];
-  if(!file) return;
+  const files=[...e.clipboardData.files];
+  if(!files.length) return;
   e.preventDefault();
-  open(file);
+  openFiles(files).catch(fail);
 });
 
 /* WebMCP: the same actions for the agent of the browser */
@@ -1774,7 +1988,7 @@ const tools=[
         ...codepointsOf(text),...range?parse(/^\s*U\+/i.test(range)?range:`U+${range}`):[]
       ].filter(it=>state.supported.has(it));
       if(action==='only'){
-        releaseTexts();
+        releaseSaved();
         state.base.clear();
         state.languages.clear();
         setText('additions',[]);
@@ -1854,7 +2068,7 @@ const tools=[
       needFont();
       const result=await report();
       if(include==='base64') result.base64=await base64(state.subset.font);
-      if(include==='css') result.css=await fontFace($('a[download]').download);
+      if(include==='css') result.css=(await fontFace($('a[download]').download)).css;
       return result;
     }
   },
