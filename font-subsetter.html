@@ -11,333 +11,1907 @@
 <link rel="manifest" href="/pwa.json">
 <link rel="canonical" href="https://www.couique.com/font-subsetter">
 <style>
-@import './fonts/asap.css';
+@import '/fonts/asap.css';
+@import '/fonts/asap-ital.css';
+@import '/fonts/cascadia_code.css';
 *{margin:0;padding:0;box-sizing:border-box}
-html{
-  width:100%;height:100%;color-scheme:dark light;--bg:#282828;--fg:#eee;--bg:light-dark(#f8f8f8,#282828);--fg:light-dark(#222,#eee);
-  background:var(--bg);color:var(--fg);font:400 clamp(7.5pt, calc(4pt + 1vw), 36pt)/1.4 __asap__,sans-serif;font-stretch:115%;
-}
-body{min-height:100%;display:grid;align-content:space-evenly;justify-items:center;gap:1em}
-body[inert]:after{position:absolute;inset:0;background:rgba(40,40,40,.8);display:grid;place-items:center;animation:loop 1200ms linear 600ms infinite;content:'';font:800 4em monospace;font-style:normal}
+html{width:100%;height:100%;color-scheme:dark;background:#282828;color:#eee;font:400 clamp(7.5pt, calc(4pt + 1vw), 36pt)/1.4 __asap__,sans-serif;font-stretch:115%;accent-color:#c9c;scrollbar-color:#555 transparent}
+body{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto 1fr auto 1fr auto;justify-items:center;gap:1em;padding:2em 0 0}
+body[data-font]{grid-template-rows:none;align-content:start}
+[hidden]{display:none!important}
+body[inert]:after{position:fixed;inset:0;z-index:9;background:rgba(40,40,40,.8);display:grid;place-items:center;animation:loop 1200ms linear 600ms infinite;content:'';font:800 4em monospace;font-style:normal}
 @keyframes loop{0%,100%{content:'⠋'}10%{content:"⠙"}20%{content:"⠹"}30%{content:"⠸"}40%{content:"⠼"}50%{content:"⠴"}60%{content:"⠦"}70%{content:"⠧"}80%{content:"⠇"}90%{content:"⠏"}}
 body.dragover>*{pointer-events:none}
-body.dragover{
-  --conic-bg-angle:0deg;animation:conic-bg-angle 4s infinite linear;
+body.dragover:after{
+  content:'';position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.75;--conic-bg-angle:0deg;animation:conic-bg-angle 4s infinite linear;
   background:conic-gradient(from var(--conic-bg-angle) at 125% 50%, #282828, #1f2b3a, #312837, #1f2b3a, #282828);
 }
 @keyframes conic-bg-angle{100%{--conic-bg-angle:1turn}}@property --conic-bg-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 h1,h2{color:#daf;font-size:2rem;text-align:center;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:.05em;text-wrap:pretty}
-h2{color:#e45854;font-size:1.5rem;padding-top:1em}
-h1>span{-webkit-text-stroke:initial;color:#9bf6ff}
-input:hover,input:focus-visible{accent-color:#e45854}
-a,button,input[type="file"]+label{color:#adf;text-decoration-color:rgba(170,221,255,.5);text-decoration:underline;cursor:pointer}a:hover,button:hover,input[type="file"]+label:hover{color:#6af}
-input[type="file"]{width:10px;height:10px;opacity:0;overflow:hidden;position:absolute;z-index:-1;pointer-events:none}
-main>.modifiers{
-  position:sticky;top:-4em;width:100%;display:grid;grid-template-areas:'axes-title features-title' 'axes features';gap:1em;
-  grid-template-columns:clamp(25ch,25vw,50ch) minmax(min-content,1fr);grid-template-rows:auto auto;background:var(--bg);z-index:1;
-  border-bottom:2px solid rgb(from currentColor r g b/.1);
-  align-items:start;padding:0 1em 1em 1em;
-}
-.modifiers>h2:nth-of-type(1){grid-area:axes-title}
-.modifiers>h2:nth-of-type(2){grid-area:features-title}
-.modifiers>div:nth-of-type(1){grid-area:axes}
-.modifiers>div:nth-of-type(2){grid-area:features}
-main{display:grid;grid-template-columns:1fr;grid-auto-rows:auto;gap:1em;place-items:center;width:100%}
-.preview,.codepoint:not(.disabled)>span{
-  font-family:var(--font-family,__asap__);
-  font-variation-settings:"slnt" var(--slnt,0),"wdth" var(--wdth,0),"wght" var(--wght,0);
-  font-feature-settings:"aalt"var(--aalt,0),"abvf"var(--abvf,0),"abvm"var(--abvm,0),"abvs"var(--abvs,0),"afrc"var(--afrc,0),"akhn"var(--akhn,0),"apkn"var(--apkn,0),"blwf"var(--blwf,0),"blwm"var(--blwm,0),"blws"var(--blws,0),"calt"var(--calt,1),"case"var(--case,0),"ccmp"var(--ccmp,1),"cfar"var(--cfar,0),"chws"var(--chws,0),"cjct"var(--cjct,0),"clig"var(--clig,1),"cpct"var(--cpct,0),"cpsp"var(--cpsp,0),"cswh"var(--cswh,0),"curs"var(--curs,0),"c2pc"var(--c2pc,0),"c2sc"var(--c2sc,0),"dist"var(--dist,0),"dlig"var(--dlig,0),"dnom"var(--dnom,0),"dtls"var(--dtls,0),"expt"var(--expt,0),"falt"var(--falt,0),"fin2"var(--fin2,0),"fin3"var(--fin3,0),"fina"var(--fina,0),"flac"var(--flac,0),"frac"var(--frac,0),"fwid"var(--fwid,0),"half"var(--half,0),"haln"var(--haln,0),"halt"var(--halt,0),"hist"var(--hist,0),"hkna"var(--hkna,0),"hlig"var(--hlig,0),"hngl"var(--hngl,0),"hojo"var(--hojo,0),"hwid"var(--hwid,0),"init"var(--init,0),"isol"var(--isol,0),"ital"var(--ital,0),"jalt"var(--jalt,0),"jp78"var(--jp78,0),"jp83"var(--jp83,0),"jp90"var(--jp90,0),"jp04"var(--jp04,0),"kern"var(--kern,1),"lfbd"var(--lfbd,0),"liga"var(--liga,1),"ljmo"var(--ljmo,0),"lnum"var(--lnum,0),"locl"var(--locl,1),"ltra"var(--ltra,0),"ltrm"var(--ltrm,0),"mark"var(--mark,1),"med2"var(--med2,0),"medi"var(--medi,0),"mgrk"var(--mgrk,0),"mkmk"var(--mkmk,1),"mset"var(--mset,0),"nalt"var(--nalt,0),"nlck"var(--nlck,0),"nukt"var(--nukt,0),"numr"var(--numr,0),"onum"var(--onum,0),"opbd"var(--opbd,0),"ordn"var(--ordn,0),"ornm"var(--ornm,0),"palt"var(--palt,0),"pcap"var(--pcap,0),"pkna"var(--pkna,0),"pnum"var(--pnum,0),"pref"var(--pref,0),"pres"var(--pres,0),"pstf"var(--pstf,0),"psts"var(--psts,0),"pwid"var(--pwid,0),"qwid"var(--qwid,0),"rand"var(--rand,0),"rclt"var(--rclt,0),"rkrf"var(--rkrf,0),"rlig"var(--rlig,1),"rphf"var(--rphf,0),"rtbd"var(--rtbd,0),"rtla"var(--rtla,0),"rtlm"var(--rtlm,0),"ruby"var(--ruby,0),"rvrn"var(--rvrn,0),"salt"var(--salt,0),"sinf"var(--sinf,0),"size"var(--size,0),"smcp"var(--smcp,0),"smpl"var(--smpl,0),"ssty"var(--ssty,0),"stch"var(--stch,0),"subs"var(--subs,0),"sups"var(--sups,0),"swsh"var(--swsh,0),"titl"var(--titl,0),"tjmo"var(--tjmo,0),"tnam"var(--tnam,0),"tnum"var(--tnum,0),"trad"var(--trad,0),"twid"var(--twid,0),"unic"var(--unic,0),"valt"var(--valt,0),"vapk"var(--vapk,0),"vatu"var(--vatu,0),"vchw"var(--vchw,0),"vert"var(--vert,0),"vhal"var(--vhal,0),"vjmo"var(--vjmo,0),"vkna"var(--vkna,0),"vkrn"var(--vkrn,0),"vpal"var(--vpal,0),"vrt2"var(--vrt2,0),"vrtr"var(--vrtr,0),"zero"var(--zero,0),"cv00"var(--cv00,0),"cv01"var(--cv01,0),"cv02"var(--cv02,0),"cv03"var(--cv03,0),"cv04"var(--cv04,0),"cv05"var(--cv05,0),"cv06"var(--cv06,0),"cv07"var(--cv07,0),"cv08"var(--cv08,0),"cv09"var(--cv09,0),"cv10"var(--cv10,0),"cv11"var(--cv11,0),"cv12"var(--cv12,0),"cv13"var(--cv13,0),"cv14"var(--cv14,0),"cv15"var(--cv15,0),"cv16"var(--cv16,0),"cv17"var(--cv17,0),"cv18"var(--cv18,0),"cv19"var(--cv19,0),"cv20"var(--cv20,0),"cv21"var(--cv21,0),"cv22"var(--cv22,0),"cv23"var(--cv23,0),"cv24"var(--cv24,0),"cv25"var(--cv25,0),"cv26"var(--cv26,0),"cv27"var(--cv27,0),"cv28"var(--cv28,0),"cv29"var(--cv29,0),"cv30"var(--cv30,0),"cv31"var(--cv31,0),"cv32"var(--cv32,0),"cv33"var(--cv33,0),"cv34"var(--cv34,0),"cv35"var(--cv35,0),"cv36"var(--cv36,0),"cv37"var(--cv37,0),"cv38"var(--cv38,0),"cv39"var(--cv39,0),"cv40"var(--cv40,0),"cv41"var(--cv41,0),"cv42"var(--cv42,0),"cv43"var(--cv43,0),"cv44"var(--cv44,0),"cv45"var(--cv45,0),"cv46"var(--cv46,0),"cv47"var(--cv47,0),"cv48"var(--cv48,0),"cv49"var(--cv49,0),"cv50"var(--cv50,0),"cv51"var(--cv51,0),"cv52"var(--cv52,0),"cv53"var(--cv53,0),"cv54"var(--cv54,0),"cv55"var(--cv55,0),"cv56"var(--cv56,0),"cv57"var(--cv57,0),"cv58"var(--cv58,0),"cv59"var(--cv59,0),"cv60"var(--cv60,0),"cv61"var(--cv61,0),"cv62"var(--cv62,0),"cv63"var(--cv63,0),"cv64"var(--cv64,0),"cv65"var(--cv65,0),"cv66"var(--cv66,0),"cv67"var(--cv67,0),"cv68"var(--cv68,0),"cv69"var(--cv69,0),"cv70"var(--cv70,0),"cv71"var(--cv71,0),"cv72"var(--cv72,0),"cv73"var(--cv73,0),"cv74"var(--cv74,0),"cv75"var(--cv75,0),"cv76"var(--cv76,0),"cv77"var(--cv77,0),"cv78"var(--cv78,0),"cv79"var(--cv79,0),"cv80"var(--cv80,0),"cv81"var(--cv81,0),"cv82"var(--cv82,0),"cv83"var(--cv83,0),"cv84"var(--cv84,0),"cv85"var(--cv85,0),"cv86"var(--cv86,0),"cv87"var(--cv87,0),"cv88"var(--cv88,0),"cv89"var(--cv89,0),"cv90"var(--cv90,0),"cv91"var(--cv91,0),"cv92"var(--cv92,0),"cv93"var(--cv93,0),"cv94"var(--cv94,0),"cv95"var(--cv95,0),"cv96"var(--cv96,0),"cv97"var(--cv97,0),"cv98"var(--cv98,0),"cv99"var(--cv99,0),"ss01"var(--ss01,0),"ss02"var(--ss02,0),"ss03"var(--ss03,0),"ss04"var(--ss04,0),"ss05"var(--ss05,0),"ss06"var(--ss06,0),"ss07"var(--ss07,0),"ss08"var(--ss08,0),"ss09"var(--ss09,0),"ss10"var(--ss10,0),"ss11"var(--ss11,0),"ss12"var(--ss12,0),"ss13"var(--ss13,0),"ss14"var(--ss14,0),"ss15"var(--ss15,0),"ss16"var(--ss16,0),"ss17"var(--ss17,0),"ss18"var(--ss18,0),"ss19"var(--ss19,0),"ss20"var(--ss20,0);
-}
-.preview{
-  margin:0 1em;
-  padding:.5em 1em;
-  border:1px solid rgb(from currentColor r g b / .25);
-  background:rgb(from currentColor r g b / .05);
-  border-radius:1rem;
-  min-height:15rem;
-  width:100%;
-  overflow:auto;
-  font-size:calc(var(--size,100)/100*1em);
-  outline:none;
-  scrollbar-gutter:stable;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  caret-shape:block;
-  caret-color:#adf;
-  text-wrap:pretty;
-}
-.sliders{
-  font-size:.75em;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  grid-auto-rows:auto;
-  list-style:none;
-  width:100%;
-  gap:.5em 2em;
-}
-.sliders li{
-  grid-column:1 / -1;
-  display:grid;
-  grid-template-columns:subgrid;
-}
-.sliders label{display:contents}
-.features{
-  font-size:.75em;
-  columns:20ch;
-}
-.features li{
-  display:contents;
-}
-.features label{
-  display:grid;grid-template-columns:auto 1fr auto;gap:1em;align-items:center;padding:0 1em;
-}
-.features label span{font-size:.75em;font-style:italic;font-stretch:75%;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
-.features :is(input){font-size:1.5em}
-
-.tables{
-  justify-self:stretch;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:1em;
-  width:100%;
-}
-.table{
-  padding:0 1em;
-  font-size:1.5em;
-  display:grid;
-  grid-auto-flow:row;
-  grid-template-columns:repeat(auto-fit,3em);
-  justify-content:center;
-  width:100%;
-  gap:.1em;
-}
-.table>h3{
-  grid-column:1 / -1;
-  text-align:center;
-}
-.codepoint{
-  position:relative;
-  width:3em;height:3em;
-  display:grid;place-items:center;
-  background:rgb(from currentColor r g b / .05);
-  user-select:none;
-}
-.codepoint:before{
-  content:attr(data-codepoint);
-  position:absolute;
-  inset:.15em;
-  display:grid;
-  place-items:start center;
-  font-size:.35em;
-  font-family:monospace;
-  opacity:.1;
-}
-.codepoint:after{
-  content:attr(title);
-  position:absolute;
-  inset:.5em;
-  display:grid;
-  place-items:end center;
-  font:300 .25em/1 monospace;
-  letter-spacing:-.05em;
-  text-align:center;
-  opacity:.35;
-}
-.codepoint:not(.disabled):hover{
-  user-select:auto;
-  background:#282828;
-}
-.codepoint.disabled>span{opacity:.1}
+h2{color:#e45854;font-size:1.5rem}
+h3{font-size:1.25rem;font-weight:600;text-align:center;padding-bottom:.5em}
+h3 label{cursor:pointer}
+h3 input{margin-inline-end:.75em}
+h3 small{margin-inline-start:1em}
+small{font-size:.75em;font-weight:300;opacity:.67;white-space:nowrap;font-variant-numeric:tabular-nums}
+code,output,html input[type=number]{font-family:__cascadia_code__,monospace}
+code{color:#caffbf;font-size:.95em}
+a,button,input[type=file]+label{color:#adf;text-decoration-color:rgba(170,221,255,.5);text-decoration:underline;cursor:pointer}a:hover,button:hover,input[type=file]+label:hover{color:#6af}
+button{font:inherit;font-stretch:inherit;background:none;border:1px solid rgba(170,221,255,.4);border-radius:.5em;padding:.1em .75em;text-decoration:none}
+button:hover{border-color:#6af}
+.link{padding:0;border:0;text-decoration:underline;text-decoration-color:rgba(170,221,255,.5)}
+input[type=file]{width:10px;height:10px;opacity:0;overflow:hidden;position:absolute;z-index:-1;pointer-events:none}
+input:focus-visible+label,:is(a,button,.cell):focus-visible{border-radius:3px;outline:1px solid #fff;outline-offset:1px}
+input:is([type=radio],[type=checkbox],[type=range]){cursor:pointer;outline-color:#a2f}
+input:is([type=radio],[type=checkbox]){width:max(13px,.65em);height:max(13px,.65em)}
+label>input:is([type=radio],[type=checkbox]){vertical-align:-.1em;margin-inline-end:.5em}
+input[type=range]{width:100%;min-width:4em}
+input[type=number]{font-family:inherit;font-stretch:inherit;background:none;border:0 solid #666;border-bottom-width:1px;color:inherit;font-size:1em;outline:none}
+input[type=number]:focus{border-color:#6af}
+input[type=number]{appearance:textfield;width:6.5ch;text-align:center}input::-webkit-inner-spin-button{display:none}
+input[type=number]:read-only{border-color:transparent;opacity:.5;cursor:default}
+fieldset{min-width:0;border:2px solid #ffc6ff;border-radius:1em;padding:.75em 1.5em 1.25em}
+legend,.legend{color:#ffc6ff;padding:0 .5em}
+header{position:absolute;top:0;left:0;z-index:3;font-size:max(10pt,1em);width:4em;height:4em}
+header a{position:absolute;inset:0}
+header svg{position:absolute;inset:0;border-radius:0 0 .5em 0}
+header svg:hover{filter:url(#glow)}
+footer{padding:2em;font-size:max(.75em,7.5pt);font-style:italic;font-weight:300;font-stretch:100%;opacity:.5;text-wrap:pretty;text-align:center}
+#helper{color:#ccc;text-align:center;font-size:max(12pt,1em)}
+body[data-font] :is(footer,.gap,#helper br){display:none}
+body[data-font] #helper{font-size:1em}
+.error{color:#e45854;text-align:center}
+.error:empty,body:not([data-font]) main{display:none}
+/* above the result, so that nothing moves */
+body[data-font] .error{position:fixed;bottom:4rem;z-index:6;padding:.5em 1.5em;background:#1c1c1c;border:1px solid #e45854;border-radius:1em}
+body:not([data-hinting]) .hinting{display:none}
+main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:2em}
+/* off | keep | on */
+.choice{display:inline-flex;border:1px solid rgba(255,198,255,.35);border-radius:.5em;line-height:1.4;white-space:nowrap;overflow:hidden}
+.choice>*{position:relative;padding:.1em .6em;border:0;border-radius:0;color:#aaa;cursor:pointer}
+.choice>*+*{border-inline-start:1px solid rgba(255,198,255,.2)}
+.choice>:hover{color:#6af}
+.choice :is(label:has(:checked),[aria-pressed=true]){background:rgba(255,198,255,.18);color:#ffc6ff}
+.choice label:has(:disabled){opacity:.3;cursor:not-allowed;color:#aaa}
+.choice :is(label:has(:focus-visible),button:focus-visible){outline:1px solid #fff;outline-offset:-2px;border-radius:0}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+/* axes and features: up to the height of 3 axes, but there has to be enough space left for the rest */
+html{--panel:min(16.5rem,40vh)}
+#modifiers{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:clamp(44ch,34vw,72ch) minmax(0,1fr);gap:1em 3em;padding:.25em 2em .75em;background:#282828;border-bottom:2px solid rgba(255,255,255,.1)}
+#modifiers fieldset{display:flex;flex-direction:column;max-height:var(--panel);padding:.25em 0 1em}
+#axes-field{position:relative}
+#axes-field:has(>.corner:not([hidden]))>.scroll{margin-top:.4em}
+#modifiers legend{margin-inline-start:1.25em}
+#axes-field[hidden]+#features-field{grid-column:1/-1}
+#axes-field:has(+[hidden]){grid-column:1/-1}
+.scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-inline:1.5em}
+.scroll-head{display:flex;align-items:center;gap:1em;font-size:.8em;padding:0 1.875em .5em;color:#ccc}
+#axes{display:grid;grid-template-columns:minmax(0,1fr);font-size:.85em}
+.axis{display:grid;grid-template-columns:4.5ch 6.5ch minmax(0,1fr) auto minmax(0,1fr) 6.5ch 7ch;gap:.25em .75em;align-items:center;padding-block:.75em;border-top:1px solid rgba(255,255,255,.12)}
+.axis:first-child{border-top:0;padding-top:.25em}/* the bar is taller than the slider */.axis:last-child{padding-bottom:.25em}
+.axis .name{grid-column:1/4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* centered above the slider */
+.tools{grid-column:4;display:flex;gap:.25em}
+.tools button{display:grid;padding:.25em .4em;border:0;border-radius:.35em}
+.tools button:hover{background:rgba(170,221,255,.18)}
+.tools [aria-pressed=true]{color:#ffc6ff}
+.tools svg{width:1.3em;height:1.3em}
+.axis input[type=number]{width:100%}.axis input:not(:focus){border-color:transparent}
+.axis .position{color:#ffc6ff}
+.axis[data-remap] input[type=number]{color:#caffbf}
+.axis code{grid-column:1}
+.track{grid-column:3/6;position:relative;height:1.75em}
+.track>input{appearance:none;position:absolute;inset:0;height:100%;font-size:1em;background:none;--line:linear-gradient(to right,rgba(255,255,255,.2) var(--from),#c9c 0 var(--to),rgba(255,255,255,.2) 0)}
+.track>input::-webkit-slider-runnable-track{height:.35em;border-radius:1em;background:var(--line)}
+.track>input::-moz-range-track{height:.35em;border-radius:1em;background:var(--line)}
+.track>input::-webkit-slider-thumb{appearance:none;width:1em;height:1em;margin-top:-.325em;border-radius:50%;background:#ffc6ff}
+.track>input::-moz-range-thumb{width:1em;height:1em;border:0;border-radius:50%;background:#ffc6ff}
+.track>input:focus-visible{outline:none}
+.track>input:focus-visible::-webkit-slider-thumb{outline:1px solid #fff;outline-offset:2px}
+.track>input:focus-visible::-moz-range-thumb{outline:1px solid #fff;outline-offset:2px}
+.axis[data-frozen] .track>input{--from:0%;--to:0%}
+/* the brackets are around the cursor when they are at the same place */
+.marker{position:absolute;top:50%;left:calc(.5em + (100% - 1em)*var(--at));translate:calc(-100% - .4em) -50%;padding:0;border:0;color:#9bf6ff;line-height:1}
+.marker[data-key=max]{translate:.4em -50%}
+.marker[data-key=pin]{translate:-50% -50%;padding-inline:.25em;color:#ffc6ff}
+.marker span{display:block;font:600 1.5em/1 __cascadia_code__}
+.marker[data-key=pin] span{width:.2rem;height:2em;font-size:1em;border-radius:1em;background:currentColor}
+/* the middle is for the cursor */
+.marker[data-key=pin][data-under]{clip-path:polygon(0 0,100% 0,100% 23%,0 23%,0 77%,100% 77%,100% 100%,0 100%)}
+.marker:hover{color:#e45854}
+.axis[data-frozen] .marker:not([data-key=pin]){opacity:.35}
+#features{font-size:.8em;columns:40ch;column-gap:3em;column-rule:1px solid rgba(255,255,255,.12)}
+.feature{break-inside:avoid;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1em;align-items:center;padding-block:.2em}
+.feature .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-stretch:95%}
+.feature .name code{margin-inline-end:.35em}
+.feature[data-state=off] .name{opacity:.4}
+.feature[data-state=on] .name{color:#ffc6ff}
+/* preview */
+.preview{margin-inline:2em;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);border-radius:1rem;overflow:hidden}
+#preview{height:15rem;padding:1rem 2rem;overflow:auto;scrollbar-width:thin;display:grid;align-content:safe center;text-align:center;font-family:__subset__,__cascadia_code__;font-variation-settings:var(--subset-axes);font-size:calc(var(--size,1)*2rem);line-height:1.3;font-stretch:normal;outline:none;overflow-wrap:anywhere;caret-color:#adf;white-space:pre-wrap}
+body:not([data-ready]) #preview{font-family:__font__;font-variation-settings:var(--axes)}
+.preview-tools{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:.5em 1em;font-size:.8em;padding:.5em;border-top:1px solid rgba(255,255,255,.1)}
+/* same size as the other links */
+.preview-tools .link{font-size:1.25em}
+.preview label{display:flex;gap:1em;align-items:center;color:#caffbf}
+.preview label input{width:24ch}.preview output{min-width:5ch;color:#eee}
+/* characters */
+#characters-section{--cell:max(3.4em,38px);padding:0 2em;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5em}
+/* one line, or all of it when it has the focus */
+#selection{position:relative;height:2.75em}
+#selected{position:absolute;inset:0 0 auto;min-height:100%;padding:.6em 1.25em;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;unicode-bidi:bidi-override;font-family:__font__,__cascadia_code__;font-stretch:normal;font-variation-settings:var(--axes);background:#1c1c1c;border-radius:1em;outline:1px solid rgba(255,255,255,.25);cursor:text}
+#selected:focus{z-index:3;max-height:14em;overflow-y:auto;scrollbar-width:thin;white-space:normal;overflow-wrap:anywhere;outline-color:#ffc6ff;box-shadow:0 .5rem 2rem rgba(0,0,0,.6)}
+.pickers{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5em 3em;font-size:.9em}
+.pickers fieldset{position:relative;padding-bottom:2.75em}
+.pickers>#languages-field{grid-column:1/-1}
+.pickers label:has(>:checked){color:#ffc6ff}
+#sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(19ch,1fr));gap:.5em 1.5em}
+#sets label{cursor:pointer;white-space:nowrap}
+#languages{display:grid;grid-template-columns:repeat(auto-fill,minmax(27ch,1fr));gap:.5em 2em;font-size:.9em}
+.language{display:flex;align-items:baseline;gap:1em}
+.language label{cursor:pointer;white-space:nowrap}
+.language .lowercase{font-size:.8em;color:#aaa}
+.incomplete{opacity:.5}
+.pickers>#text-field{display:flex;flex-direction:column;padding:0}
+#text-field legend{margin-inline-start:1.25em}
+.half:has(#additions){padding-top:1em}
+.half{position:relative;flex:1;display:flex;min-height:6em;padding:.75em 1.75em 2em}
+.half+.half{border-top:2px solid #ffc6ff;padding-top:1.75em}
+.half+.half>.corner.top{top:-2px;border-radius:0 0 0 .9rem}
+.half .legend{position:absolute;top:-1px;left:1.25em;translate:0 -50%;background:#282828;line-height:1.4}
+.half .missing{position:absolute;bottom:.5em;left:2em;right:4em;font-size:.8em;font-weight:300;opacity:.67;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+textarea{flex:1;min-width:0;background:none;border:0;outline:none;resize:none;color:inherit;font:inherit;font-stretch:inherit;scrollbar-width:thin}
+/* buttons that are part of the border */
+.corner{position:absolute;right:-2px;bottom:-2px;z-index:1;display:flex;border:2px solid #ffc6ff;border-radius:1em 0;background:#282828}
+.half:not(:last-child)>.corner{border-end-end-radius:0}
+.corner button{position:relative;display:grid;padding:.4em .75em;border:0;border-radius:0;color:#ffc6ff;opacity:.67}
+.corner button:is(:hover,:focus-visible){opacity:1;color:#6af}
+.corner button[aria-pressed=true]{opacity:.25}
+.corner button+button{border-inline-start:1px solid rgba(255,198,255,.35)}
+.corner svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* list of choices, and the name of the current one */
+.corner.top{--legend:1.4rem;top:calc(-1px - var(--legend)/2);bottom:auto;border-radius:0 1rem;font-size:.9rem;max-width:70%}
+.corner.top .name{display:block;min-width:0;max-width:26ch;padding:.25em 1em .25em .75em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4;font-stretch:75%;opacity:1}
+.corner.top>button:first-child{padding:.25em .6em;align-content:center}
+/* the border is in the middle of the legend */
+.pickers .corner.top{--legend:1.26rem;border-radius:0 .9rem}
+.corner label.name{position:relative;color:#ffc6ff;border-inline-start:1px solid rgba(255,198,255,.35);cursor:text}
+.corner label.name{min-width:9ch}
+.corner label.name input::placeholder{color:#eee;opacity:.5;font-style:italic}
+/* as wide as the text */
+.corner label.name:after{content:attr(data-value);visibility:hidden;white-space:pre}
+.corner label.name input{position:absolute;inset:0;width:100%;padding:inherit;background:none;border:0;outline:none;text-overflow:ellipsis;color:inherit;font:inherit;font-stretch:inherit}
+.corner label.name:focus-within{color:#fff;background:#1c1c1c;border-end-end-radius:0;border-start-end-radius:calc(.9rem - 2px)}
+.menu{position:fixed;inset:auto;margin:0;padding:.35em 0;overflow:auto;scrollbar-width:thin;background:#1c1c1c;color:#eee;border:1px solid #ffc6ff;border-radius:.75em;box-shadow:0 .5rem 2rem rgba(0,0,0,.6);font-size:.9rem}
+.menu>div{display:flex}
+.corner .menu button{border:0;color:#eee;opacity:1;padding:.25em 1em;font-stretch:75%;text-align:start;white-space:nowrap}
+.corner .menu button:first-child{flex:1;display:block;max-width:40ch;overflow:hidden;text-overflow:ellipsis}
+.corner .menu button[aria-current]{color:#ffc6ff}
+.corner .menu .link{color:#adf;text-align:center}
+.corner .menu button:is(:hover,:focus-visible){background:rgba(170,221,255,.18);color:#fff;outline:none}
+.corner .menu button+button{padding-inline:.6em;align-content:center;color:#aaa}
+.corner .menu button+button:is(:hover,:focus-visible){color:#e45854}
+.corner .menu svg{width:.8em;height:.8em}
+[data-tip]:is(:hover,:focus-visible):after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + .75em);padding:.2em .75em;background:#1c1c1c;color:#eee;border:1px solid #ffc6ff;border-radius:.5em;white-space:nowrap;pointer-events:none}
+.block{padding-block:1em;scroll-margin-top:calc(var(--panel) + 2rem)}
+.block p{text-align:center;padding-bottom:.75em;font-weight:300;font-size:.9em;opacity:.67}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,var(--cell));justify-content:center;gap:2px;user-select:none;-webkit-user-select:none}
+.cells.pending{min-height:calc(var(--n)/var(--columns,20)*var(--cell))}
+.cell{position:relative;display:grid;place-items:center;overflow:hidden;min-height:var(--cell);background:rgba(255,255,255,.05);cursor:pointer}
+.cell b,#zoom .glyph{font-family:__font__;font-weight:400;font-stretch:normal;font-variation-settings:var(--axes);font-feature-settings:var(--features);white-space:pre}
+.cell b{font-size:calc(var(--cell)*.42);line-height:1.2}
+.cell svg{display:block;height:1.3em;max-width:calc(var(--cell)*.9);overflow:visible;fill:currentColor}
+.cell:before,.cell:after{position:absolute;inset-inline:.3em;line-height:1.1;text-align:center;opacity:.5;pointer-events:none}
+.cell:before{content:attr(data-code);top:.3em;font-size:calc(var(--cell)*.14);font-family:__cascadia_code__,monospace}
+.cell:after{content:attr(aria-label);bottom:.4em;font-size:calc(var(--cell)*.1);font-stretch:75%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-transform:lowercase}
+.cell:hover{background:rgba(170,221,255,.2)}
+.cell[aria-checked=false]{background:none}
+.cell[aria-checked=false]>b,.cell[data-missing]>b{opacity:.2}
+.cell[aria-checked=false]:not([data-kept=true]):before,.cell[aria-checked=false]:not([data-kept=true]):after{opacity:.25}
+.cell[aria-checked=false]:hover{background:rgba(170,221,255,.1)}
+.cell[data-missing]{background:none;cursor:default;opacity:.4}
+#glyphs .cell[data-kept=true]{background:rgba(255,255,255,.05)}
+#glyphs .cell[data-kept=true]>b{opacity:1}
+#glyphs .cell[aria-checked=true]{box-shadow:inset 0 0 0 1px #ffc6ff;color:#ffc6ff}
+/* bigger view of what's under the pointer */
+#zoom{position:fixed;top:0;left:0;z-index:7;pointer-events:none;width:max-content;min-width:14rem;max-width:min(30rem,calc(100vw - 1rem));display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:.25rem;padding:1rem 1.25rem;text-align:center;background:#1c1c1c;border:1px solid #ffc6ff;border-radius:1rem;box-shadow:0 .5rem 2rem rgba(0,0,0,.6)}
+#zoom .glyph{font-size:7rem;line-height:1.25;min-height:1.25em;color:#fff}
+#zoom .glyph svg{display:block;height:1.25em;max-width:25rem;overflow:visible;fill:currentColor}
+#zoom .glyph.list{font-size:1.75rem;overflow-wrap:anywhere;white-space:normal}
+#zoom .glyph .arrow{font:300 .6em __cascadia_code__;opacity:.5;margin-inline:.6em}
+#zoom .glyph .before{opacity:.5}
+#zoom .glyph.list span>span+span{margin-inline-start:.3em}
+#zoom strong{font-weight:600;text-wrap:balance}
+#zoom .codes{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25em;font-size:.85rem}
+#zoom em{font-size:.85rem;font-style:italic;font-weight:300;color:#ccc}
+#zoom em.kept{color:#ffc6ff}
+#zoom.hint{min-width:0;padding:.2rem .75rem;border-radius:.5rem;font-size:.85rem}
+/* result */
+.bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5em 1.5em;justify-content:center;align-items:baseline;padding:.75em 1em;background:#282828;border-top:2px solid rgba(255,255,255,.1)}
+.bar i{opacity:.67;font-weight:300}.bar b{font-weight:600;color:#ffc6ff}
+.bar span{font-variant-numeric:tabular-nums}
+.bar a+button{margin-inline-start:1em}
+a[download]:not([href]),a[download]:not([href])+button{visibility:hidden}
+.spinner{display:inline-block;width:1em;height:1em;vertical-align:-.1em;border-radius:50%;border:2px solid rgba(200,200,200,.3);border-top-color:rgb(200,200,200);animation:spin 1s ease-in-out infinite}
+body:not([data-busy]) .spinner{visibility:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){body[data-font] .error{bottom:8.5rem}html{--panel:min(16.5rem,40vh)}
+#modifiers{position:static;grid-template-columns:minmax(0,1fr)}#modifiers fieldset{max-height:60vh}.pickers{grid-template-columns:minmax(0,1fr)}.block{scroll-margin-top:0}#modifiers,#characters-section{padding-inline:1em}.preview{margin-inline:1em}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;scroll-behavior:auto!important}body[inert]:after{content:'…'}}
 </style>
 </head>
 <body>
+<header><a href="/" title="Couique Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <filter id="glow">
+    <feFlood flood-color="#f00" flood-opacity="0.67" in="SourceGraphic"/>
+    <feComposite operator="in" in2="SourceGraphic"/>
+    <feGaussianBlur stdDeviation="16"/>
+    <feComponentTransfer result="glow"><feFuncA type="linear" slope="4" intercept="0"/></feComponentTransfer>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <use x="256" y="256" href="/favicon.svg#logo"></use>
+</svg></a></header>
+<div class="gap"></div>
 <h1>Font Subsetter</h1>
+<div class="gap"></div>
+<div id="helper">Paste, drag &amp; drop, <br>or <input tabindex="0" type="file" accept=".ttf,.otf,.ttc,.woff,.woff2" id="file" title=" "><label for="file">select a font</label>. <br><br>Or load <a id="example" role="button" tabindex="0">an example</a>.</div>
+<div class="error" role="alert"></div>
 <main>
-  <div>Paste, drag &amp; drop,<br>or <input tabindex="0" type="file" id="file" title=" "><label for="file">select a font file</label> (ttf, otf or woff2).</div>
+  <section id="modifiers">
+    <fieldset id="axes-field"><legend>Axes</legend>
+      <div class="scroll"><div id="axes"></div></div>
+      <div class="corner top" id="instances"><button popovertarget="instances-menu" aria-label="named instances"><svg viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button><button class="name" popovertarget="instances-menu">Custom</button><div class="menu" id="instances-menu" popover></div></div>
+    </fieldset>
+    <fieldset id="features-field"><legend>Features</legend>
+      <div class="scroll-head"><span class="choice" id="all-features"><button value="off">off</button><button value="keep">keep</button><button value="on">on</button></span> all of them</div>
+      <div class="scroll"><div id="features"></div></div>
+    </fieldset>
+  </section>
+  <section class="preview">
+    <div id="preview" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Preview">The quick brown fox jumps over the lazy dog.
+A very bad quack might jinx zippy fowls; 0123456789</div>
+    <div class="preview-tools">
+      <label>size <input type="range" id="size" min="50" max="150" value="100"> <output id="size-value">100%</output></label>
+      <button class="link" id="use-preview">Use as subset</button>
+    </div>
+  </section>
+  <section id="characters-section">
+    <h2>Characters</h2>
+    <div id="selection"><div id="selected" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Selected characters"></div></div>
+    <div class="pickers">
+      <fieldset id="sets-field"><legend>Sets</legend>
+        <div id="sets"></div>
+        <div class="corner"><button data-all="sets" data-tip="select all" aria-label="select all the sets"><svg viewBox="0 0 16 16"><path d="M1 8.5l3.5 3.5L11 4.5M8 11l1 1 6.5-7.5"/></svg></button><button data-clear="sets" data-tip="clear" aria-label="clear the sets"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+      </fieldset>
+      <fieldset id="text-field"><legend>Additions</legend>
+        <div class="half">
+          <textarea id="additions" placeholder="characters or U+20-7E" aria-label="Characters to add" spellcheck="false" autocomplete="off"></textarea>
+          <em class="missing"></em>
+          <div class="corner top" id="saved-additions"><button></button><label class="name" data-hint="name the additions to save them"><input placeholder="Name" aria-label="Name of the additions" maxlength="60" spellcheck="false" autocomplete="off"></label><div class="menu" id="saved-additions-menu" popover></div></div>
+          <div class="corner"><button data-clear="additions" data-tip="clear" aria-label="clear the additions"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+        </div>
+        <div class="half">
+          <span class="legend">Exclusions</span>
+          <textarea id="exclusions" placeholder="characters or U+20-7E" aria-label="Characters to remove" spellcheck="false" autocomplete="off"></textarea>
+          <div class="corner top" id="saved-exclusions"><button></button><label class="name" data-hint="name the exclusions to save them"><input placeholder="Name" aria-label="Name of the exclusions" maxlength="60" spellcheck="false" autocomplete="off"></label><div class="menu" id="saved-exclusions-menu" popover></div></div>
+          <div class="corner"><button data-clear="exclusions" data-tip="clear" aria-label="clear the exclusions"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+        </div>
+      </fieldset>
+      <fieldset id="languages-field"><legend>Languages</legend>
+        <div id="languages"></div>
+        <div class="corner"><button data-all="languages" data-tip="select all" aria-label="select all the languages"><svg viewBox="0 0 16 16"><path d="M1 8.5l3.5 3.5L11 4.5M8 11l1 1 6.5-7.5"/></svg></button><button data-clear="languages" data-tip="clear" aria-label="clear the languages"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+      </fieldset>
+    </div>
+    <div id="characters"></div>
+    <div id="glyphs"></div>
+  </section>
+  <section class="bar" aria-live="polite">
+    <span><i data-stat="name"></i> <span data-stat="original-size"></span></span>
+    <span><i>subset</i> <b data-stat="size"></b> <small data-stat="saved"></small></span>
+    <span><i>characters</i> <span data-stat="characters"></span></span>
+    <span><i>glyphs</i> <span data-stat="glyphs"></span></span>
+    <label class="hinting"><input type="checkbox" id="hinting" checked>hinting</label><label><input type="checkbox" id="license" checked>license</label>
+    <span><a download>Download</a> <button class="link" id="download-css">Download as CSS</button> <span class="spinner"></span></span>
+  </section>
 </main>
+<div id="zoom" hidden aria-hidden="true"></div>
+<div class="gap"></div>
+<footer>All processing is done locally in the browser. Be mindful that your data could still be accessible to your browser extensions or built-in AI features.</footer>
 </body>
 <script type="module">
-let mod=import('./font-subsetter/lib.mjs');
-const container=document.querySelector('main');
-let controller;
-let fontFace;
-const open=async(blob)=>{
-  if(!blob) return;
-  controller?.abort();
-  controller=new AbortController();
-  const signal=controller.signal;
-  const timeout=setTimeout(()=>document.body.setAttribute('inert',''),100);
-  try{
-    let data=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();
-      signal.onabort=e=>{
-        reader.abort();
-        reject(e);
-      };
-      reader.onload=e=>resolve(new Uint8Array(e.target.result));
-      reader.onerror=e=>reject(e?.target?.error||e);
-      reader.readAsArrayBuffer(blob);
+import {open as openFont,preload} from './font-subsetter/lib.mjs';
+
+const $=(selector,parent=document)=>parent.querySelector(selector);
+const $$=(selector,parent=document)=>[...parent.querySelectorAll(selector)];
+/** Creates an element. Functions are event listeners, booleans toggle the attribute. */
+const el=(tag,attributes={},...children)=>{
+  const it=document.createElement(tag);
+  for(const [name,value] of Object.entries(attributes)){
+    if(typeof value==='function') it.addEventListener(name,value);
+    else if(typeof value==='boolean') it.toggleAttribute(name,value);
+    else if(value!=null) it.setAttribute(name,value);
+  }
+  it.append(...children.filter(it=>it!=null));
+  return it;
+};
+/** off | keep | on */
+const choice=(name,values,onchange)=>el('span',{class:'choice'},...values.map(({value,text=value,title,disabled=false})=>
+  el('label',{title},el('input',{type:'radio',name,value,disabled,change:()=>onchange(value)}),text)
+));
+const formatLength=len=>{
+  let unit='b';
+  if(len>1024){
+    unit='kb';
+    len/=1024;
+  }
+  if(len>1024){
+    unit='mb';
+    len/=1024;
+  }
+  return `${parseFloat(len.toFixed(len<100?2:0))}${unit}`;
+};
+const formatNumber=it=>it.toLocaleString('en');
+const titleCase=it=>it.toLowerCase().replace(/(^|[ -])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase())
+  .replace(/\b(cjk|ipa|nko)\b/gi,it=>it.toUpperCase());
+const hex=it=>it.toString(16).toUpperCase().padStart(4,'0');
+const round=it=>parseFloat(it.toFixed(3));
+const clamp=(it,min,max)=>Math.min(max,Math.max(min,it));
+const expand=ranges=>ranges.flatMap(([start,end])=>Array.from({length:end-start+1},(_,i)=>start+i));
+const codepointsOf=text=>[...text].map(it=>it.codePointAt(0));
+
+const sets={
+  'Basic Latin':[[0x20,0x7e],[0xa0,0xa0]],
+  'Lowercase':[[0x61,0x7a]],
+  'Uppercase':[[0x41,0x5a]],
+  'Digits':[[0x30,0x39]],
+  'Punctuation':[
+    [0x21,0x23],[0x25,0x2a],[0x2c,0x2f],[0x3a,0x3b],[0x3f,0x40],[0x5b,0x5d],[0x5f,0x5f],[0x7b,0x7b],[0x7d,0x7d],
+    [0xa1,0xa1],[0xa7,0xa7],[0xab,0xab],[0xb6,0xb7],[0xbb,0xbb],[0xbf,0xbf],[0x2010,0x2015],[0x2018,0x2022],[0x2026,0x2026],
+    [0x2030,0x2030],[0x2032,0x2033],[0x2039,0x203a]
+  ],
+  'Spaces':[[0x20,0x20],[0xa0,0xa0],[0x2000,0x200b],[0x202f,0x202f],[0x205f,0x205f],[0x3000,0x3000]],
+  'Symbols':[[0xa6,0xa6],[0xa9,0xa9],[0xae,0xae],[0xb0,0xb0],[0x2116,0x2117],[0x2120,0x2120],[0x2122,0x2122]],
+  'Currencies':[[0x24,0x24],[0xa2,0xa5],[0x192,0x192],[0x20a0,0x20cf]],
+  'Fractions, exponents':[[0xb2,0xb3],[0xb9,0xb9],[0xbc,0xbe],[0x2044,0x2044],[0x2070,0x209c],[0x2150,0x215f],[0x2189,0x2189]],
+  'Math':[[0x2b,0x2b],[0x3c,0x3e],[0x7e,0x7e],[0xac,0xac],[0xb1,0xb1],[0xb5,0xb5],[0xd7,0xd7],[0xf7,0xf7],[0x3c0,0x3c0],[0x2200,0x22ff]],
+  'Arrows':[[0x2190,0x21ff],[0x27f0,0x27ff],[0x2900,0x297f],[0x2b00,0x2b11]],
+  'Latin-1':[[0xa0,0xff]],
+  'Latin Extended':[[0x100,0x24f],[0x1e00,0x1eff],[0x2c60,0x2c7f],[0xa720,0xa7ff]],
+  'Greek':[[0x370,0x3ff],[0x1f00,0x1fff]],
+  'Cyrillic':[[0x400,0x52f],[0x1c80,0x1c8f],[0x2de0,0x2dff],[0xa640,0xa69f]],
+  'Hebrew':[[0x590,0x5ff],[0xfb1d,0xfb4f]],
+  'Arabic':[[0x600,0x6ff],[0x750,0x77f],[0xfb50,0xfdff],[0xfe70,0xfeff]],
+  'Kana':[[0x3041,0x30ff],[0x31f0,0x31ff]]
+};
+/** Lowercase letters that are not in the basic latin set (and the characters that have no case). */
+const languages={
+  Albanian:'çë',Belarusian:'абвгдеёжзійклмнопрстуўфхцчшыьэюя',Bulgarian:'абвгдежзийклмнопрстуфхцчшщъьюя',Catalan:'àçèéíïòóúü·',
+  Croatian:'čćđšž',Czech:'áčďéěíňóřšťúůýž',Danish:'åæéø',Dutch:'áéëíïóöúü',Esperanto:'ĉĝĥĵŝŭ',Estonian:'äõöšüž',
+  Finnish:'äåöšž',French:'àâæçèéêëîïôœùûüÿ',German:'äöüß',Greek:'αάβγδεέζηήθιίϊΐκλμνξοόπρσςτυύϋΰφχψωώ',Hungarian:'áéíóöőúüű',
+  Icelandic:'áæéíðóöþúý',Irish:'áéíóú',Italian:'àèéìîòóù',Latvian:'āčēģīķļņšūž',Lithuanian:'ąčęėįšųūž',
+  Macedonian:'абвгдѓежзѕијклљмнњопрстќуфхцчџшѐѝ',Maltese:'àċèġħìòùż',Norwegian:'åæøàéèêóòôü',Polish:'ąćęłńóśźż',
+  Portuguese:'ãáàâçéêíóôõúü',Romanian:'ăâîșț',Russian:'абвгдеёжзийклмнопрстуфхцчшщъыьэюя',Serbian:'абвгдђежзијклљмнњопрстћуфхцчџш',
+  Slovak:'áäčďéíĺľňóôŕšťúýž',Slovenian:'čšž',Spanish:'áéíñóúü¡¿',Swedish:'åäéö',Turkish:'çğıöşü',
+  Ukrainian:'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя',
+  Vietnamese:['ăâđêôơư',...'aăâeêioôơuưy'].map((it,i)=>i?[...'\u0300\u0301\u0303\u0309\u0323'].map(mark=>(it+mark).normalize('NFC')).join(''):it).join(''),
+  Welsh:'âáàäêéèëîíìïôóòöûúùüŵẃẁẅŷýỳÿ'
+};
+/** Languages with accents that are often left out on uppercase letters. */
+const lowercaseOnly=new Set(['French','Italian']);
+const uppercase=it=>it==='ß'?'ẞ':it==='ı'?'İ':[...it.toUpperCase()].length===1?it.toUpperCase():'';
+
+/** Current choices. Everything goes through setAxes, setFeatures, setOptions and select. */
+const state={
+  /** @type {?Info} */ info:null,
+  /** supported characters */ supported:new Set(),
+  /** characters from the sets, the languages and the tables */ base:new Set(),
+  /** characters from the text fields, the exclusions always win */ additions:new Set(),exclusions:new Set(),
+  /** characters to keep: base + additions - exclusions */ selected:new Set(),
+  /** additional glyphs to keep */ glyphs:new Set(),
+  /** languages that are selected */ languages:new Set(),
+  /** languages without the uppercase letters */ lowercase:new Set(),
+  /** min and max are the limits. @type {Record<string,{value:number,min:number,max:number,pin:?number,scale:?[number,number]}>} */
+  axes:{},
+  /** @type {Record<string,'keep'|'on'|'off'>} */ features:{},
+  hinting:true,
+  license:true,
+  /** @type {?Subset} */ subset:null,
+  /** original and new values of the axes of the subset */ scales:{}
+};
+let font;
+let fontSize=0;
+let faces=[];
+
+/** Characters in a text that can also have unicode ranges, U+30-39 for example. */
+const parse=text=>{
+  const list=[];
+  const rest=text.replace(/U\+([0-9A-F?]{1,6})(?:-(?:U\+)?([0-9A-F]{1,6}))?\s*[,;]?\s*/gi,(_,start,end)=>{
+    const a=parseInt(start.replaceAll('?','0'),16);
+    const b=Math.min(parseInt(end??start.replaceAll('?','F'),16),0x10ffff);
+    if(a===b) list.push(a);
+    else for(const it of state.supported) if(it>=a&&it<=b) list.push(it);
+    return '';
+  });
+  return [...list,...codepointsOf(rest.replace(/[\r\n\t]/g,''))];
+};
+const toRanges=list=>{
+  const ranges=[];
+  for(const it of [...list].sort((a,b)=>a-b)){
+    if(ranges.at(-1)?.[1]===it-1) ranges.at(-1)[1]=it;
+    else ranges.push([it,it]);
+  }
+  return ranges;
+};
+const unicodeRange=ranges=>ranges.map(([a,b])=>`U+${a.toString(16).toUpperCase()}${b>a?`-${b.toString(16).toUpperCase()}`:''}`).join(', ');
+/** Opposite of parse. */
+const format=codepoints=>{
+  const list=[...codepoints].sort((a,b)=>a-b);
+  if(list.length>200) return unicodeRange(toRanges(list));
+  // what can't be seen, or can't be on its own
+  const hidden=list.filter(it=>/[\p{C}\p{Z}\p{M}]/u.test(String.fromCodePoint(it)));
+  const text=list.filter(it=>!hidden.includes(it)).map(it=>String.fromCodePoint(it)).join('');
+  return [unicodeRange(toRanges(hidden)),text].filter(Boolean).join(', ');
+};
+const toggle=(set,ids,on)=>ids.forEach(it=>on?set.add(it):set.delete(it));
+
+/* list of choices in the corner of a panel */
+
+const cross='<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+/**
+ * @param {string} id
+ * @param {()=>{name:string,current:boolean,link?:boolean,pick:()=>void,remove?:()=>void}[]} choices
+ */
+const dropdown=(id,choices)=>{
+  const corner=$(`#${id}`);
+  const menu=$('.menu',corner);
+  let position;
+  const show=()=>menu.replaceChildren(...choices().map(({name,current,link,pick,remove})=>{
+    const row=el('div',{},el('button',{class:link?'link':null,'aria-current':current?'true':null,click:()=>{
+      menu.hidePopover();
+      pick();
+    }},name));
+    if(remove){
+      const button=el('button',{'aria-label':`delete ${name}`,click:()=>{
+        const index=[...menu.children].indexOf(row);
+        remove();
+        show();
+        (menu.children[index]??menu.lastElementChild).lastElementChild.focus();
+      }});
+      button.innerHTML=cross;
+      row.append(button);
+    }
+    return row;
+  }));
+  menu.addEventListener('beforetoggle',e=>{
+    if(e.newState!=='open') return;
+    hideZoom();
+    show();
+    const {top,bottom,right,width}=corner.getBoundingClientRect();
+    const {clientWidth,clientHeight}=document.documentElement;
+    position=top;
+    const below=clientHeight-bottom;
+    const up=below<250&&top>below;
+    Object.assign(menu.style,{
+      right:`${clientWidth-right}px`,minWidth:`${width}px`,maxWidth:`${right-8}px`,maxHeight:`${(up?top:below)-16}px`,
+      top:up?'auto':`${bottom+4}px`,bottom:up?`${clientHeight-top+4}px`:'auto'
     });
-    const {metadata,subset:_subset}=await mod;
-    const info=await metadata(data,signal);
-    if(!info.axes) info.axes=[];
-    if(!info.features) info.features=[];
-    data=info.input;
-    delete info.input;
-    console.log(JSON.stringify(info,null,2));
-    const wdth=info.axes.find(axis=>axis.tag==='wdth');
-    const wght=info.axes.find(axis=>axis.tag==='wght');
-    const slnt=info.axes.find(axis=>axis.tag==='slnt');
-    const descriptors={};
-    if(wdth) descriptors.stretch=`${wdth.min}% ${wdth.max}%`;
-    descriptors.weight=wght?`${wght.min} ${wght.max}`:'normal';
-    descriptors.style=slnt?`oblique ${-slnt.max}deg ${-slnt.min}deg`:'normal';
-    if(signal.aborted) return;
-    const previousFontFace=fontFace;
-    const familyName=info.family_name.trim().replace(/\s+/g,'_');
-    const newFontFace=new FontFace(`__${familyName}`,data,descriptors);
-    let fontLoaded=false;
+  });
+  menu.addEventListener('toggle',e=>{
+    if(e.newState==='open') $('[aria-current]',menu)?.focus();
+  });
+  menu.addEventListener('keydown',e=>{
+    const direction={ArrowDown:1,ArrowUp:-1}[e.key];
+    if(!direction) return;
+    e.preventDefault();
+    const rows=[...menu.children];
+    const index=rows.indexOf(document.activeElement.parentElement)+direction;
+    rows[(index+rows.length)%rows.length]?.firstElementChild.focus();
+  });
+  // it wouldn't follow the panel
+  addEventListener('scroll',()=>{
+    if(menu.matches(':popover-open')&&Math.abs(corner.getBoundingClientRect().top-position)>1) menu.hidePopover();
+  },true);
+};
+
+/* bigger view of a cell, a feature, or a set of characters */
+
+const zoom=$('#zoom');
+let zoomed=null;
+const hideZoom=()=>{
+  zoomed=null;
+  zoom.hidden=true;
+};
+/** Displayed above or below the anchor, which is the element by default. */
+const showZoom=(target,content,anchor=target)=>{
+  zoomed=target;
+  zoom.replaceChildren(...content.filter(it=>it!=null));
+  zoom.hidden=false;
+  const {left:start,right:end,width:size}=target.getBoundingClientRect();
+  const {top,bottom}=anchor.getBoundingClientRect();
+  const {width,height}=zoom.getBoundingClientRect();
+  const margin=8;
+  const x=clamp(start+size/2-width/2,margin,Math.max(margin,innerWidth-width-margin));
+  const above=top-height-margin;
+  const y=above>=margin?above:bottom+margin+height<=innerHeight?bottom+margin:margin;
+  // next to it when there's not enough space above or below
+  const side=above<margin&&bottom+margin+height>innerHeight;
+  const left=side?end+margin+width<innerWidth?end+margin:Math.max(margin,start-width-margin):x;
+  zoom.style.transform=`translate(${Math.round(left)}px,${Math.round(y)}px)`;
+};
+const zoomCell=cell=>{
+  const id=+cell.dataset.id;
+  const glyph=el('div',{class:'glyph'},...cell.querySelector('b').cloneNode(true).childNodes);
+  const name=el('strong',{},cell.getAttribute('aria-label'));
+  const checked=cell.getAttribute('aria-checked')==='true';
+  if(cell.closest('#glyphs')){
+    const kept=checked||cell.dataset.kept==='true';
+    return showZoom(cell,[glyph,name,el('span',{class:'codes'},el('code',{},`glyph ${id}`)),
+      el('em',{class:kept?'kept':''},checked?'always kept':kept?'kept because a feature needs it':'removed')]);
+  }
+  showZoom(cell,[glyph,name,
+    el('span',{class:'codes'},el('code',{},`U+${hex(id)}`),el('code',{},`&#x${hex(id).toLowerCase()};`),el('code',{},`${id}`)),
+    el('em',{class:checked?'kept':''},checked?'kept':'removed')
+  ]);
+};
+const zoomFeature=row=>{
+  const {tag,name,samples}=state.info.features.find(it=>it.tag===row.dataset.tag);
+  const list=(tag==='frac'?['1/2','13/24']:samples.length?samples:fallbackSamples[tag]??[]).slice(0,samples.some(it=>it.length>2)?5:8);
+  const sample=value=>el('span',{class:value?'after':'before',style:`font-feature-settings:"${tag}" ${value}`},...list.map(it=>el('span',{},it)));
+  // next to the panel, to keep the other features visible
+  showZoom(row,[list.length?el('div',{class:'glyph list'},sample(0),el('span',{class:'arrow'},'→'),sample(1)):null,
+    el('strong',{},name),el('span',{class:'codes'},el('code',{},tag))],$('#modifiers'));
+};
+const zoomHint=it=>showZoom(it,[el('span',{},it.dataset.hint)]);
+const zoomSet=label=>{
+  const {name,codepoints,missing}=pickers.get(label)();
+  const list=codepoints.slice(0,120).map(it=>String.fromCodePoint(it));
+  const text=list.join('').trim();
+  showZoom(label,[text?el('div',{class:'glyph list'},`${list.join(' ')}${codepoints.length>list.length?' …':''}`):null,
+    el('strong',{},name),
+    el('em',{},`${formatNumber(codepoints.length)} character${codepoints.length>1?'s':''}, ${formatNumber(codepoints.filter(it=>state.selected.has(it)).length)} kept`),
+    missing.length?el('em',{},`not in the font: ${missing.map(it=>String.fromCodePoint(it)).join(' ')}`):null
+  ]);
+};
+const zoomTargets=[['[data-hint]',zoomHint],['.cell:not([data-missing])',zoomCell],['.feature',zoomFeature],['[data-set]',zoomSet]];
+const updateZoom=target=>{
+  for(const [selector,show] of zoomTargets){
+    const it=target.closest?.(selector);
+    if(!it) continue;
+    if(it===zoomed) return;
+    zoom.classList.toggle('hint',show===zoomHint);
+    return show(it);
+  }
+  if(zoomed) hideZoom();
+};
+addEventListener('pointerover',e=>{
+  if(e.pointerType==='mouse') updateZoom(e.target);
+});
+document.documentElement.addEventListener('pointerleave',hideZoom);
+addEventListener('focusin',e=>{
+  if(e.target.matches(':is(.cell,[data-hint]):focus-visible')) updateZoom(e.target);
+});
+addEventListener('focusout',hideZoom);
+addEventListener('scroll',hideZoom,true);
+
+/* characters */
+
+let blocks=[];
+/** Functions that return a named group of characters, by element. */
+const pickers=new Map();
+let updatePickers=[];
+/** Applies a new selection to what's displayed. */
+const refresh=()=>{
+  for(const {table,codepoints,section,checkbox,counter} of blocks){
+    const n=codepoints.reduce((n,it)=>n+state.selected.has(it),0);
+    checkbox.checked=n===table.count;
+    checkbox.indeterminate=n>0&&n<table.count;
+    counter.textContent=`${formatNumber(n)}/${formatNumber(table.count)}`;
+    for(const cell of section.querySelectorAll('.cell[aria-checked]')){
+      cell.setAttribute('aria-checked',state.selected.has(+cell.dataset.id));
+    }
+  }
+  updatePickers.forEach(it=>it());
+  showSelected();
+  if(zoomed?.matches('.cell')) zoomCell(zoomed);
+  else if(zoomed?.matches('[data-set]')) zoomSet(zoomed);
+};
+/** Selected by a set, a language, a table or the additions. */
+const isWanted=it=>state.base.has(it)||state.additions.has(it);
+const applySelection=()=>{
+  state.selected=new Set([...state.supported].filter(it=>isWanted(it)&&!state.exclusions.has(it)));
+  // a font can't be empty
+  if(!state.selected.size&&state.supported.has(0x20)) state.selected.add(0x20);
+  $('.missing').textContent=[...state.additions].some(it=>!state.supported.has(it))?
+    `not in the font: ${format([...state.additions].filter(it=>!state.supported.has(it)))}`:'';
+  savedTexts.forEach(it=>it.changed());
+  refresh();
+  change();
+};
+const select=(codepoints,on)=>{
+  toggle(state.base,codepoints.filter(it=>state.supported.has(it)),on);
+  applySelection();
+};
+const setText=(name,codepoints)=>{
+  state[name]=new Set(codepoints);
+  $(`#${name}`).value=format(state[name]);
+};
+const readText={
+  additions:text=>parse(text),
+  // the spaces are only here to separate the characters, U+20 is needed to exclude the space
+  exclusions:text=>parse(text.replace(/(U\+[0-9A-F?]+(?:-(?:U\+)?[0-9A-F]+)?)\s+/gi,'$1,').replace(/\s/g,''))
+};
+
+/* saved additions and exclusions */
+
+const icons={
+  save:'<svg viewBox="0 0 16 16"><path d="M2.5 2.5h8.5l2.5 2.5v8.5h-11zM5 2.5v3.5h5v-3.5M4.5 13.5v-4.5h7v4.5"/></svg>',
+  list:'<svg viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>'
+};
+/**
+ * Named versions of a text field. They are saved in the browser, and updated when the text changes.
+ * @param {'additions'|'exclusions'} field
+ */
+const savedText=field=>{
+  const key=`font-subsetter-${field}`;
+  const corner=$(`#saved-${field}`);
+  const button=$('button',corner);
+  const input=$('input',corner);
+  const area=$(`#${field}`);
+  /** Name of the current one, null when it's not saved. */
+  let current=null;
+  /** What is saved, to know when it changes. */
+  let last='';
+  /** What was there before a saved one was selected. */
+  let unsaved='';
+  let timer=null;
+  /** @return {{name:string,text:string}[]} */
+  const load=()=>{
     try{
-      await newFontFace.load();
-      fontLoaded=true;
+      const list=JSON.parse(localStorage.getItem(key));
+      return Array.isArray(list)?list.filter(it=>typeof it?.name==='string'&&typeof it.text==='string'):[];
+    }catch{
+      return [];
+    }
+  };
+  const show=()=>{
+    input.value=current??'';
+    input.parentElement.dataset.value=current??input.placeholder;
+    // there's nothing to choose from at first
+    const empty=!load().length;
+    button.innerHTML=empty?icons.save:icons.list;
+    button.setAttribute('aria-label',empty?`save the ${field}`:`saved ${field}`);
+    if(empty) button.removeAttribute('popovertarget');
+    else button.setAttribute('popovertarget',`saved-${field}-menu`);
+  };
+  const store=list=>{
+    try{
+      localStorage.setItem(key,JSON.stringify(list));
     }catch(e){
-      console.error(e);
+      fail(e);
     }
-    if(signal.aborted|| !fontLoaded) return;
-    container.textContent='';
-    const section=document.createElement('section');
-    section.classList.add('modifiers');
-    container.appendChild(section);
-    container.style.setProperty('--font-family',`__${familyName}`);
-    if(previousFontFace) document.fonts.delete(previousFontFace);
-    fontFace=newFontFace;
-    await document.fonts.add(fontFace);
-    const previewTitle=document.createElement('h2');
-    previewTitle.textContent='Preview:';
-    container.appendChild(previewTitle);
-    const preview=document.createElement('div');
-    preview.contentEditable='plaintext-only';
-    preview.classList.add('preview');
-    preview.textContent=`The quick brown fox jumps over the lazy dog.\nA very bad quack might jinx zippy fowls; beware!`;
-    container.appendChild(preview);
-    const axesTitle=document.createElement('h2');
-    axesTitle.textContent='Axes:';
-    section.appendChild(axesTitle);
-    const sliders=document.createElement('ul');
-    sliders.classList.add('sliders');
-    for (const {tag,min,max,default:value} of [{tag:'size',min:'50','max':'200'},...info.axes??[]]){
-      const li=document.createElement('li');
-      li.classList.add('axis-slider');
-      const label=document.createElement('label');
-      label.textContent=tag;
-      const input=document.createElement('input');
-      input.type='range';
-      input.max=max;
-      input.min=min;
-      input.value=value;
-      input.addEventListener('change',_=>{
-        container.style.setProperty(`--${tag}`,input.value);
-      });
-      label.appendChild(input);
-      li.appendChild(label);
-      sliders.appendChild(li);
+  };
+  const cancel=()=>{
+    clearTimeout(timer);
+    timer=null;
+  };
+  const save=()=>{
+    cancel();
+    last=area.value;
+    const list=load();
+    const index=list.findIndex(({name})=>name===current);
+    list.splice(index<0?list.length:index,1,{name:current,text:last});
+    store(list);
+  };
+  const flush=()=>{
+    if(timer!==null) save();
+  };
+  /** The text stays, but it's not the saved one anymore. */
+  const release=()=>{
+    flush();
+    current=null;
+    unsaved='';
+    show();
+  };
+  const rename=name=>{
+    name=name.trim();
+    if(name===(current??'')) return show();
+    if(load().some(it=>it.name===name)){
+      show();
+      return fail(`“${name}” already exists.`);
     }
-    section.appendChild(sliders);
-    const featuresTitle=document.createElement('h2');
-    featuresTitle.textContent='Features:';
-    section.appendChild(featuresTitle);
-    if(info.features?.length){
-      const features=document.createElement('ul');
-      features.classList.add('features');
-      for(const {tag,name} of info.features){
-        const li=document.createElement('li');
-        const label=document.createElement('label');
-        const span=document.createElement('span');
-        span.textContent=name;
-        span.title=name;
-        label.appendChild(span);
-        const code=document.createElement('code');
-        code.textContent=tag;
-        label.prepend(code);
-        const checkbox=document.createElement('input');
-        checkbox.type='checkbox';
-        checkbox.id=`feature-${tag}`;
-        switch(tag){
-          case 'ccmp': case 'locl': case 'rlig': case 'liga': case 'clig': case 'calt': case 'kern': case 'mark': case 'mkmk': checkbox.checked=true;
-        }
-        checkbox.addEventListener('change',_=>{
-          container.style.setProperty(`--${tag}`,checkbox.checked?'1':'0');
-        });
-        label.appendChild(checkbox);
-        li.appendChild(label);
-        features.appendChild(li);
-      }
-      section.appendChild(features);
+    // the previous one is still in the list
+    release();
+    if(name){
+      current=name;
+      save();
     }
-    const tablesTitle=document.createElement('h2');
-    tablesTitle.textContent='Characters:';
-    container.appendChild(tablesTitle);
-    const tables=document.createElement('div');
-    tables.classList.add('tables');
-    for(const {name,start,end,codepoints,codepoint_names} of info.tables){
-      const section=document.createElement('section');
-      section.classList.add('table');
-      const h3=document.createElement('h3');
-      h3.textContent=name;
-      section.appendChild(h3);
-      const points=new Set(codepoints);
-      const names=new Map(codepoint_names.map(({n,name})=>[n,name]));
-      for(let cp=start;cp<end;++cp){
-        const div=document.createElement('div');
-        div.classList.add('codepoint');
-        div.setAttribute('data-codepoint',`0x${cp.toString(16).padStart(4,'0')}`);
-        if(!points.has(cp)) div.classList.add('disabled');
-        const name=names.get(cp);
-        if(name) div.title=name;
-        const span=document.createElement('span');
-        span.textContent=String.fromCodePoint(cp);
-        div.appendChild(span);
-        section.appendChild(div);
-      }
-      tables.appendChild(section);
-    }
-    container.appendChild(tables);
-    clearTimeout(timeout);
-  }finally{
-    document.body.removeAttribute('inert');
+    show();
+  };
+  const pick=it=>{
+    if((it?.name??null)===current) return;
+    flush();
+    if(current===null) unsaved=area.value;
+    current=it?.name??null;
+    last=area.value=it?.text??unsaved;
+    show();
+    state[field]=new Set(readText[field](last));
+    applySelection();
+  };
+  const remove=name=>{
+    if(name===current) cancel();
+    store(load().filter(it=>it.name!==name));
+    if(name===current) release();
+    else show();
+    if(!load().length) $('.menu',corner).hidePopover();
+  };
+  dropdown(corner.id,()=>[
+    {name:(current===null?area.value:unsaved)?'Unsaved':'New',link:true,current:current===null,pick:()=>pick(null)},
+    ...load().map(it=>({name:it.name,current:it.name===current,pick:()=>pick(it),remove:()=>remove(it.name)}))
+  ]);
+  button.addEventListener('click',()=>{
+    if(!button.hasAttribute('popovertarget')) input.focus();
+  });
+  input.addEventListener('focus',()=>input.select());
+  input.addEventListener('mousedown',e=>{
+    if(document.activeElement===input) return;
+    // keeps everything selected
+    e.preventDefault();
+    input.focus();
+  });
+  input.addEventListener('input',()=>input.parentElement.dataset.value=input.value||input.placeholder);
+  input.addEventListener('change',()=>rename(input.value));
+  input.addEventListener('blur',()=>{
+    show();
+    // firefox stays at the end of long names
+    requestAnimationFrame(()=>input.scrollLeft=0);
+  });
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Escape') show();
+    if(e.key==='Escape'||e.key==='Enter') input.blur();
+  });
+  addEventListener('pagehide',flush);
+  // another tab
+  addEventListener('storage',e=>{
+    if(e.key===key&&document.activeElement!==input) show();
+  });
+  show();
+  const changed=()=>{
+    if(current===null||area.value===last) return;
+    cancel();
+    timer=setTimeout(save,400);
+  };
+  return {release,changed};
+};
+const savedTexts=['additions','exclusions'].map(savedText);
+const releaseTexts=()=>savedTexts.forEach(it=>it.release());
+
+/** Changes characters one by one, which has the priority over the text fields. */
+const pickCharacters=(ids,on)=>{
+  toggle(state.base,ids,on);
+  toggle(state.selected,ids,on);
+  const name=on?'exclusions':'additions';
+  if(ids.some(it=>state[name].has(it))){
+    const changed=new Set(ids);
+    setText(name,[...state[name]].filter(it=>!changed.has(it)));
   }
 };
-['dragenter','dragover','dragleave','drop'].forEach(type=>document.body.addEventListener(type,e=>{
-  e.preventDefault();e.stopPropagation();
-  document.body.classList.remove('dragover');
+/** Only the start is needed when it's on one line. */
+const showSelected=()=>{
+  const it=$('#selected');
+  const list=[...state.supported].filter(it=>state.selected.has(it)&&it>=0x20);
+  it.textContent=(document.activeElement===it?list:list.slice(0,400)).map(it=>String.fromCodePoint(it)).join('');
+};
+const split=list=>[list.filter(it=>state.supported.has(it)),list.filter(it=>!state.supported.has(it))];
+const languageSets=name=>{
+  const lower=codepointsOf(languages[name]);
+  const upper=[...languages[name]].map(uppercase).flatMap(codepointsOf);
+  return {lower:[...new Set(lower)],both:[...new Set([...lower,...upper])]};
+};
+/** All the characters of the sets. */
+const groups={sets:[]};
+/** Supported letters of the languages of the font. @type {Record<string,{lower:number[],both:number[]}>} */
+let letters={};
+const lettersOf=name=>letters[name][state.lowercase.has(name)?'lower':'both'];
+const setLanguages=(names,on)=>{
+  toggle(state.languages,names,on);
+  if(on) return select(names.flatMap(lettersOf),true);
+  // the other languages keep their letters
+  const needed=new Set([...state.languages].flatMap(lettersOf));
+  select(names.flatMap(it=>letters[it].both).filter(it=>!needed.has(it)),false);
+};
+const showPickers=()=>{
+  pickers.clear();
+  updatePickers=[];
+  const known=new Set([...Object.values(sets).flatMap(expand),...Object.keys(languages).flatMap(it=>languageSets(it).both)]);
+  const list=[
+    ...Object.entries(sets).map(([name,ranges])=>[name,[...state.supported].filter(it=>ranges.some(([a,b])=>it>=a&&it<=b))]),
+    ['Everything else',[...state.supported].filter(it=>!known.has(it))]
+  ].filter(([,codepoints])=>codepoints.length);
+  groups.sets=[...new Set(list.flatMap(([,codepoints])=>codepoints))];
+  $('#sets').replaceChildren(...list.map(([name,codepoints])=>{
+    // the excluded characters can't be added back with the checkbox
+    const checkbox=el('input',{type:'checkbox',change:()=>select(codepoints,!codepoints.every(isWanted))});
+    const label=el('label',{'data-set':''},checkbox,name);
+    pickers.set(label,()=>({name,codepoints,missing:[]}));
+    updatePickers.push(()=>{
+      const n=codepoints.reduce((n,it)=>n+state.selected.has(it),0);
+      checkbox.checked=n===codepoints.length;
+      checkbox.indeterminate=n>0&&n<codepoints.length;
+    });
+    return label;
+  }));
+  letters={};
+  const missing={};
+  for(const name of Object.keys(languages)){
+    const all=languageSets(name);
+    const [lower]=split(all.lower);
+    const [both,others]=split(all.both);
+    // there's no point when most of the letters are missing
+    if(lower.length<all.lower.length/2) continue;
+    letters[name]={lower,both};
+    missing[name]=others;
+  }
+  const names=Object.keys(letters);
+  state.languages=new Set(names);
+  $('#languages').replaceChildren(...names.map(name=>{
+    const checkbox=el('input',{type:'checkbox',change:()=>
+      setLanguages([name],!state.languages.has(name)||!lettersOf(name).every(isWanted))
+    });
+    const label=el('label',{'data-set':'',class:missing[name].length?'incomplete':null},checkbox,name);
+    pickers.set(label,()=>{
+      const codepoints=lettersOf(name);
+      return {name,codepoints,missing:missing[name].filter(it=>!state.lowercase.has(name)||languageSets(name).lower.includes(it))};
+    });
+    const lowercase=lowercaseOnly.has(name)?el('input',{type:'checkbox',change:()=>{
+      const on=lowercase.checked;
+      const selected=state.languages.has(name);
+      if(selected) setLanguages([name],false);
+      toggle(state.lowercase,[name],on);
+      if(selected) setLanguages([name],true);
+    }}):null;
+    updatePickers.push(()=>{
+      const list=lettersOf(name);
+      const n=state.languages.has(name)?list.reduce((n,it)=>n+state.selected.has(it),0):0;
+      checkbox.checked=n===list.length;
+      // selected, but some of the letters are excluded
+      checkbox.indeterminate=n>0&&n<list.length;
+      if(lowercase) lowercase.checked=state.lowercase.has(name);
+    });
+    return el('div',{class:'language'},label,
+      lowercase&&el('label',{class:'lowercase','data-hint':'without the accents on uppercase letters'},lowercase,'lowercase only')
+    );
+  }));
+  $('#languages-field').hidden=!names.length;
+  updatePickers.push(()=>{
+    const pressed=(name,all,none)=>{
+      $(`[data-all=${name}]`).setAttribute('aria-pressed',all);
+      $(`[data-clear=${name}]`).setAttribute('aria-pressed',none);
+    };
+    pressed('sets',groups.sets.every(isWanted),!groups.sets.some(isWanted));
+    pressed('languages',state.languages.size===names.length&&names.every(it=>lettersOf(it).every(isWanted)),!state.languages.size);
+  });
+};
+
+/** Populates the elements when they are about to be visible. */
+const lazy=new Map();
+const observer=new IntersectionObserver(entries=>{
+  for(const {isIntersecting,target} of entries){
+    if(!isIntersecting) continue;
+    observer.unobserve(target);
+    const populate=lazy.get(target);
+    lazy.delete(target);
+    populate?.();
+  }
+},{rootMargin:'50% 0px'});
+const chunks=(ids,size,populate)=>{
+  const list=[];
+  for(let i=0;i<ids.length;i+=size){
+    const slice=ids.slice(i,i+size);
+    const cells=el('div',{class:'cells pending',style:`--n:${slice.length}`,role:'group'});
+    lazy.set(cells,async()=>{
+      await populate(cells,slice);
+      cells.classList.remove('pending');
+      cells.querySelector('.cell[aria-checked]')?.setAttribute('tabindex','0');
+    });
+    observer.observe(cells);
+    list.push(cells);
+  }
+  return list;
+};
+/** Click, shift+click, drag and keyboard. */
+const selectable=(container,set,ids,pick,update)=>{
+  let painting=null;
+  let last=null;
+  let handled=false;
+  const cellOf=e=>e.target.closest?.('.cell[aria-checked]');
+  const paint=(cell,on)=>{
+    const id=+cell.dataset.id;
+    pick([id],on);
+    cell.setAttribute('aria-checked',on);
+    if(zoomed===cell) zoomCell(cell);
+    last=id;
+  };
+  const stop=()=>{
+    if(painting===null) return;
+    painting=null;
+    removeEventListener('pointerup',stop);
+    removeEventListener('pointercancel',stop);
+    update();
+  };
+  container.addEventListener('pointerdown',e=>{
+    const cell=cellOf(e);
+    handled=false;
+    if(!cell||e.button!==0||e.pointerType!=='mouse') return;
+    e.preventDefault();
+    handled=true;
+    cell.focus({preventScroll:true});
+    const on=cell.getAttribute('aria-checked')!=='true';
+    if(e.shiftKey&&last!==null){
+      const list=ids();
+      const [a,b]=[list.indexOf(last),list.indexOf(+cell.dataset.id)].sort((a,b)=>a-b);
+      pick(list.slice(Math.max(a,0),b+1),set().has(last));
+      last=+cell.dataset.id;
+      return update();
+    }
+    painting=on;
+    paint(cell,on);
+    addEventListener('pointerup',stop);
+    addEventListener('pointercancel',stop);
+  });
+  container.addEventListener('pointerover',e=>{
+    const cell=cellOf(e);
+    if(cell&&painting!==null) paint(cell,painting);
+  });
+  container.addEventListener('click',e=>{
+    const cell=cellOf(e);
+    if(!cell||handled) return handled=false;
+    paint(cell,cell.getAttribute('aria-checked')!=='true');
+    update();
+  });
+  container.addEventListener('keydown',e=>{
+    const cell=cellOf(e);
+    if(!cell||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key===' '||e.key==='Enter'){
+      e.preventDefault();
+      paint(cell,cell.getAttribute('aria-checked')!=='true');
+      return update();
+    }
+    const cells=$$('.cell[aria-checked]',container);
+    const index=cells.indexOf(cell);
+    const {left,top}=cell.getBoundingClientRect();
+    const vertical=direction=>{
+      for(let i=index+direction;cells[i];i+=direction){
+        const it=cells[i].getBoundingClientRect();
+        if(Math.sign(Math.round(it.top-top))===direction&&Math.abs(it.left-left)<it.width/2) return cells[i];
+      }
+    };
+    const next=({
+      ArrowRight:()=>cells[index+1],ArrowLeft:()=>cells[index-1],
+      ArrowDown:()=>vertical(1),ArrowUp:()=>vertical(-1),
+      Home:()=>cells[0],End:()=>cells.at(-1)
+    })[e.key]?.();
+    if(!next) return;
+    e.preventDefault();
+    cell.setAttribute('tabindex','-1');
+    next.setAttribute('tabindex','0');
+    next.focus();
+  });
+};
+const showCharacters=()=>{
+  blocks=state.info.tables.map(table=>{
+    const codepoints=expand(table.codepoints);
+    const checkbox=el('input',{type:'checkbox',change:()=>{
+      pickCharacters(codepoints,checkbox.checked);
+      applySelection();
+    }});
+    const counter=el('small');
+    const section=el('section',{class:'block'},el('h3',{},el('label',{},checkbox,titleCase(table.name)),counter));
+    // the characters of the block that are not in the font are displayed too
+    section.append(...chunks(expand([[table.start,table.end-1]]),256,async(cells,slice)=>{
+      const names=await font.names(slice[0],slice.at(-1)+1);
+      // control characters and unassigned codepoints are not displayed
+      cells.append(...slice.filter(it=>state.supported.has(it)||names.has(it)).map(it=>el('span',{
+        class:'cell','data-id':`${it}`,'data-code':hex(it),'aria-label':names.has(it)?titleCase(names.get(it)):`U+${hex(it)}`,
+        ...state.supported.has(it)?
+          {role:'checkbox','aria-checked':`${state.selected.has(it)}`,tabindex:'-1'}:{role:'img','data-missing':''}
+      },el('b',{},String.fromCodePoint(it)))));
+    }));
+    return {table,codepoints,section,checkbox,counter};
+  });
+  $('#characters').replaceChildren(...blocks.map(({section})=>section));
+};
+
+/* glyphs that are not mapped to a character */
+
+let unencoded=[];
+let outlines=new Set();
+const drawOutlines=async(cells,slice)=>{
+  const axes=Object.fromEntries(Object.entries(state.axes).map(([tag,{value}])=>[tag,value]));
+  const {units_per_em:em,ascent,descent,glyphs}=await font.glyphs(slice,axes);
+  const height=ascent+Math.abs(descent);
+  cells.replaceChildren(...glyphs.map(({id,name,advance,path})=>{
+    const cell=el('span',{
+      class:'cell','data-id':`${id}`,'data-code':`${id}`,'aria-label':name||`glyph ${id}`,
+      role:'checkbox','aria-checked':`${state.glyphs.has(id)}`,tabindex:'-1'
+    },el('b'));
+    const width=advance||em/2;
+    cell.firstChild.innerHTML=
+      `<svg viewBox="0 ${-ascent} ${width} ${height}" style="aspect-ratio:${width}/${height}"><path d="${path}"/></svg>`;
+    return cell;
+  }));
+  markGlyphs(cells);
+};
+const markGlyphs=(parent=$('#glyphs'))=>{
+  if(!state.subset) return;
+  const kept=new Set(expand(state.subset.glyphs));
+  for(const cell of $$('.cell',parent)) cell.setAttribute('data-kept',kept.has(+cell.dataset.id));
+  const counter=$('#glyphs small');
+  if(counter) counter.textContent=
+    `${formatNumber(unencoded.reduce((n,it)=>n+kept.has(it),0))}/${formatNumber(unencoded.length)}`;
+};
+const showGlyphs=()=>{
+  const container=$('#glyphs');
+  container.textContent='';
+  outlines.clear();
+  unencoded=expand(state.info.unencoded).filter(it=>it>0);
+  container.hidden=!unencoded.length;
+  if(!unencoded.length) return;
+  const force=el('input',{type:'checkbox',change:()=>{
+    toggle(state.glyphs,unencoded,force.checked);
+    $$('.cell',container).forEach(it=>it.setAttribute('aria-checked',force.checked));
+    change();
+  }});
+  container.append(el('section',{class:'block'},
+    el('h3',{},el('label',{},force,'Glyphs without a character'),el('small')),
+    el('p',{},'They are kept when a feature needs them. Select one to always keep it.'),
+    ...chunks(unencoded,200,async(cells,slice)=>{
+      await drawOutlines(cells,slice);
+      outlines.add([cells,slice]);
+    })
+  ));
+};
+let redraw;
+const redrawOutlines=()=>{
+  clearTimeout(redraw);
+  redraw=setTimeout(()=>outlines.forEach(it=>drawOutlines(...it).catch(console.error)),200);
+};
+
+/* axes */
+
+const axisInfo=tag=>state.info.axes.find(it=>it.tag===tag);
+/** Converts from the original values of the axis to the ones that are displayed, everything stays at the same relative place. */
+const toDisplay=(tag,value)=>{
+  const {min,max}=axisInfo(tag);
+  const {scale}=state.axes[tag];
+  return scale?scale[0]+(value-min)*(scale[1]-scale[0])/(max-min):value;
+};
+const toOriginal=(tag,value)=>{
+  const {min,max}=axisInfo(tag);
+  const {scale}=state.axes[tag];
+  return scale?min+(value-scale[0])*(max-min)/(scale[1]-scale[0]):value;
+};
+/** Minimum, default and maximum values that are left. */
+const rangeOf=tag=>{
+  const {min,max}=state.axes[tag];
+  return [min,clamp(axisInfo(tag).default,min,max),max];
+};
+/** Same as the range, with the new values. */
+const scaleOf=tag=>rangeOf(tag).map(it=>parseFloat(toDisplay(tag,it).toFixed(4)));
+const mapValue=(value,[min,mid,max],[newMin,newMid,newMax])=>{
+  value=clamp(value,min,max);
+  if(value<mid) return newMid-(mid-value)*(newMid-newMin)/(mid-min);
+  return value>mid?newMid+(value-mid)*(newMax-newMid)/(max-mid):newMid;
+};
+const isRemapped=tag=>state.axes[tag].scale!==null&&state.axes[tag].pin===null;
+const settings=()=>{
+  const style=document.documentElement.style;
+  const list=value=>Object.keys(state.axes).map(tag=>`"${tag}" ${value(tag,state.axes[tag].value)}`).join()||'normal';
+  style.setProperty('--axes',list((_,value)=>value));
+  // the axes of the subset might have another scale
+  style.setProperty('--subset-axes',list((tag,value)=>state.scales[tag]?mapValue(value,...state.scales[tag]):value));
+  style.setProperty('--features',Object.entries(state.features).filter(([,it])=>it!=='keep')
+    .map(([tag,it])=>`"${tag}" ${it==='on'?1:0}`).join()||'normal');
+};
+let axisViews={};
+const widths={
+  50:'Ultra Condensed',62.5:'Extra Condensed',75:'Condensed',87.5:'Semi Condensed',
+  112.5:'Semi Expanded',125:'Expanded',150:'Extra Expanded',200:'Ultra Expanded'
+};
+/** Fonts often have several instances with the same name, only the values of some of the axes are different. */
+const instanceNames=()=>{
+  const {axes,instances}=state.info;
+  return instances.map(({name,coords})=>{
+    const same=instances.filter(it=>it.name===name);
+    const details=axes.flatMap(({tag,name:axis},i)=>
+      same.every(it=>it.coords[i]===coords[i])||tag==='wdth'&&coords[i]===100?[]:[tag==='wdth'&&widths[coords[i]]||`${axis} ${round(coords[i])}`]
+    );
+    return [name,...details].join(', ');
+  });
+};
+/** Index of the named instance that was selected, null when the axes are changed after that. */
+let instance=null;
+/** What was there before an instance was selected. */
+let customAxes=null;
+const showInstance=index=>{
+  instance=index;
+  if(index===null) customAxes=null;
+  const name=index===null?'Custom':instanceNames()[index];
+  const button=$('#instances .name');
+  const short=name.length>18?`${name.slice(0,18).trimEnd()}…`:name;
+  button.textContent=short;
+  if(short===name) button.removeAttribute('data-hint');
+  else button.setAttribute('data-hint',name);
+};
+/** Same as freezing all the axes. */
+const pickInstance=index=>{
+  if(index===instance) return;
+  const {axes,instances}=state.info;
+  const previous=instance===null?Object.fromEntries(axes.map(({tag})=>[tag,{value:state.axes[tag].value,pin:state.axes[tag].pin}])):customAxes;
+  setAxes(index===null?previous:Object.fromEntries(axes.map(({tag},i)=>{
+    const value=instances[index].coords[i];
+    return [tag,{value,pin:value}];
+  })));
+  showInstance(index);
+  if(index!==null) customAxes=previous;
+};
+/**
+ * All the values are in the original scale of the axis, except for the new scale.
+ * @param {Record<string,{value?:number,min?:?number,max?:?number,pin?:?number,scale?:?[number,number]}>} changes
+ *   null removes a limit, the pin, or the new scale
+ */
+const setAxes=changes=>{
+  let subset=false;
+  for(const [tag,{value,min,max,pin,scale}] of Object.entries(changes)){
+    const info=axisInfo(tag);
+    if(!info) throw new Error(`The font has no ${tag} axis.`);
+    const axis=state.axes[tag];
+    const choices=()=>JSON.stringify([axis.min,axis.max,axis.pin,axis.scale]);
+    const before=choices();
+    if(scale&&(!scale.every(it=>Number.isFinite(it)&&Math.abs(it)<=32000)||scale[0]>=scale[1])){
+      axisViews[tag].sync();
+      throw new Error('The minimum has to be smaller than the maximum.');
+    }
+    if((min!=null||max!=null)&&!state.info.limits) throw new Error('The axes of this font can\'t be limited.');
+    if(scale!==undefined) axis.scale=scale&&scale[0]===info.min&&scale[1]===info.max?null:scale;
+    if(min!==undefined){
+      axis.min=clamp(min??info.min,info.min,info.max);
+      // the other limit is not valid anymore
+      if(axis.min>=axis.max) axis.max=info.max;
+    }
+    if(max!==undefined){
+      axis.max=clamp(max??info.max,info.min,info.max);
+      if(axis.max<=axis.min) axis.min=info.min;
+    }
+    // nothing would be left
+    if(axis.min>=axis.max) [axis.min,axis.max]=[info.min,info.max];
+    if(pin!==undefined) axis.pin=pin===null?null:clamp(pin,info.min,info.max);
+    if(value!==undefined) axis.value=clamp(value,info.min,info.max);
+    if(choices()!==before) subset=true;
+    axisViews[tag].sync();
+  }
+  showInstance(null);
+  settings();
+  redrawOutlines();
+  if(subset) change();
+};
+/** Icons of the buttons above the sliders. Freeze is from the IntelliJ platform (Apache 2.0). */
+const axisIcons={
+  min:'<path d="M10 2.5H6v11h4" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  pin:'<path fill="currentColor" d="M7.49971 1C7.77586 1 7.99971 1.22386 7.99971 1.5V2.56574L8.72236 2.08397C8.95213 1.9308 9.26256 1.99289 9.41574 2.22265C9.56892 2.45241 9.50683 2.76285 9.27706 2.91603L7.99971 3.76759V7.13413L10.9154 5.45076L11.0142 3.91876C11.032 3.64319 11.2698 3.43421 11.5453 3.45198C11.8209 3.46975 12.0299 3.70755 12.0121 3.98312L11.9562 4.84984L12.8792 4.31697C13.1183 4.1789 13.4241 4.26083 13.5622 4.49998C13.7003 4.73913 13.6183 5.04492 13.3792 5.18299L12.4562 5.71586L13.2348 6.10081C13.4823 6.22321 13.5837 6.52309 13.4614 6.77063C13.339 7.01817 13.0391 7.11962 12.7915 6.99722L11.4154 6.31679L8.49965 8.00019L11.4147 9.68321L12.7909 9.00278C13.0384 8.88038 13.3383 8.98183 13.4607 9.22937C13.5831 9.4769 13.4817 9.77679 13.2341 9.89919L12.4556 10.2841L13.3785 10.817C13.6177 10.9551 13.6996 11.2609 13.5615 11.5C13.4235 11.7392 13.1177 11.8211 12.8785 11.683L11.9556 11.1502L12.0115 12.0169C12.0292 12.2924 11.8203 12.5302 11.5447 12.548C11.2691 12.5658 11.0313 12.3568 11.0135 12.0812L10.9147 10.5492L7.99971 8.86625V12.2324L9.27706 13.084C9.50683 13.2372 9.56892 13.5476 9.41574 13.7774C9.26256 14.0071 8.95213 14.0692 8.72236 13.916L7.99971 13.4343V14.5C7.99971 14.7761 7.77586 15 7.49971 15C7.22357 15 6.99971 14.7761 6.99971 14.5V13.4343L6.27706 13.916C6.0473 14.0692 5.73687 14.0071 5.58369 13.7774C5.43051 13.5476 5.4926 13.2372 5.72236 13.084L6.99971 12.2324V8.86618L4.08464 10.5492L3.98583 12.0812C3.96806 12.3568 3.73026 12.5658 3.45469 12.548C3.17912 12.5302 2.97013 12.2924 2.98791 12.0168L3.0438 11.1501L2.12085 11.683C1.8817 11.8211 1.5759 11.7391 1.43783 11.5C1.29976 11.2608 1.3817 10.955 1.62085 10.817L2.5438 10.2841L1.76526 9.89915C1.51772 9.77675 1.41627 9.47687 1.53867 9.22933C1.66106 8.98179 1.96095 8.88034 2.20848 9.00274L3.58464 9.68317L6.49965 8.00019L3.58399 6.31683L2.20784 6.99726C1.9603 7.11966 1.66041 7.01821 1.53802 6.77067C1.41563 6.52313 1.51708 6.22325 1.76461 6.10085L2.54316 5.7159L1.6202 5.18303C1.38105 5.04496 1.29912 4.73917 1.43719 4.50002C1.57526 4.26087 1.88105 4.17894 2.1202 4.31701L3.04316 4.84988L2.98726 3.98316C2.96949 3.70759 3.17848 3.46979 3.45405 3.45202C3.72962 3.43425 3.96742 3.64323 3.98519 3.9188L4.08399 5.4508L6.99971 7.1342V3.76759L5.72236 2.91603C5.4926 2.76285 5.43051 2.45241 5.58369 2.22265C5.73687 1.99289 6.0473 1.9308 6.27706 2.08397L6.99971 2.56574V1.5C6.99971 1.22386 7.22357 1 7.49971 1Z"/>',
+  max:'<path d="M6 2.5h4v11H6" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+};
+const showAxes=()=>{
+  const {axes,instances,limits}=state.info;
+  $('#axes-field').hidden=!axes.length;
+  $('#instances').hidden=!instances.length;
+  axisViews={};
+  $('#axes').replaceChildren(...axes.map(({tag,name,min,max,default:value})=>{
+    const axis=state.axes[tag]={value,min,max,pin:null,scale:null};
+    const attempt=changes=>{
+      try{
+        $('.error').textContent='';
+        setAxes({[tag]:changes});
+      }catch(e){
+        fail(e.message);
+      }
+    };
+    const display=it=>round(toDisplay(tag,it));
+    const slider=el('input',{type:'range',min,max,step:'any',value,'aria-label':name,input:()=>{
+      const it=slider.valueAsNumber;
+      if(it===min||it===max) return attempt({value:it});
+      // round values, in the scale that is displayed
+      const span=toDisplay(tag,max)-toDisplay(tag,min);
+      const digits=span>20?1:span>2?10:100;
+      attempt({value:toOriginal(tag,Math.round(toDisplay(tag,it)*digits)/digits)});
+    }});
+    const number=(label,attributes,onchange)=>{
+      const it=el('input',{type:'number',step:'any','aria-label':`${name} ${label}`,...attributes,change:()=>{
+        onchange(Number.isFinite(it.valueAsNumber)?it.valueAsNumber:null);
+      }});
+      return it;
+    };
+    // the original scale is back when one of the fields is empty
+    const rescale=index=>it=>{
+      if(it===null) return attempt({scale:null});
+      const scale=[toDisplay(tag,min),toDisplay(tag,max)];
+      const span=scale[1]-scale[0];
+      scale[index]=it;
+      // the other one has to move when they are not in order anymore
+      if(scale[0]>=scale[1]) scale[1-index]=index?it-span:it+span;
+      attempt({scale});
+    };
+    const low=number('minimum',{'data-hint':`new value for ${round(min)}, empty to reset`},rescale(0));
+    const high=number('maximum',{'data-hint':`new value for ${round(max)}, empty to reset`},rescale(1));
+    const position=number('value',{class:'position'},it=>it===null?axisViews[tag].sync():attempt({value:toOriginal(tag,it)}));
+    /** Button that uses the current position, and marker to remove it. */
+    const mark=(key,label,describe,isSet)=>{
+      const button=el('button',{'data-key':key,'data-hint':label,'aria-label':`${name}: ${label}`,click:()=>
+        attempt({[key]:isSet()&&axis[key]===axis.value?null:axis.value,...key==='pin'?{}:{pin:null}})
+      });
+      button.innerHTML=`<svg viewBox="0 0 16 16">${axisIcons[key]}</svg>`;
+      const marker=el('button',{class:'marker','data-key':key,click:()=>{
+        attempt({[key]:null});
+        slider.focus();
+      }},el('span',{},{min:'[',max:']'}[key]));
+      const sync=()=>{
+        marker.hidden=!isSet();
+        // the cursor is above the bar
+        marker.toggleAttribute('data-under',axis[key]===axis.value);
+        marker.style.setProperty('--at',(axis[key]-min)/(max-min));
+        const text=`${describe} ${display(axis[key]??min)}, click to remove`;
+        marker.setAttribute('data-hint',text);
+        marker.setAttribute('aria-label',`${name}: ${text}`);
+        button.setAttribute('aria-pressed',isSet()&&axis[key]===axis.value);
+      };
+      return {button,marker,sync};
+    };
+    const marks=[
+      limits&&mark('min','start the range here','starts at',()=>axis.min>min),
+      mark('pin','freeze: only keep this value','frozen at',()=>axis.pin!==null),
+      limits&&mark('max','end the range here','ends at',()=>axis.max<max)
+    ].filter(Boolean);
+    const track=el('div',{class:'track'},slider,...marks.map(it=>it.marker));
+    const row=el('div',{class:'axis',role:'group','aria-label':name},
+      el('span',{class:'name',title:name},name),
+      el('span',{class:'tools'},...marks.map(it=>it.button)),
+      el('code',{},tag),low,track,high,position
+    );
+    axisViews[tag]={sync:()=>{
+      row.toggleAttribute('data-remap',axis.scale!==null);
+      row.toggleAttribute('data-frozen',axis.pin!==null);
+      slider.value=axis.value;
+      slider.setAttribute('aria-valuetext',display(axis.value));
+      low.value=display(min);
+      high.value=display(max);
+      position.value=display(axis.value);
+      const at=it=>`calc(.5em + (100% - 1em)*${(it-min)/(max-min)})`;
+      track.style.setProperty('--from',axis.min>min?at(axis.min):'0%');
+      track.style.setProperty('--to',axis.max<max?at(axis.max):'100%');
+      marks.forEach(it=>it.sync());
+      if(zoomed?.matches('[data-hint]')) zoomed.hidden?hideZoom():zoomHint(zoomed);
+    }};
+    return row;
+  }));
+  Object.values(axisViews).forEach(it=>it.sync());
+  showInstance(null);
+};
+
+/* features */
+
+const fallbackSamples={kern:['AV','To','Ty']};
+/** @param {Record<string,'off'|'keep'|'on'>} changes */
+const setFeatures=changes=>{
+  for(const [tag,value] of Object.entries(changes)){
+    const feature=state.info.features.find(it=>it.tag===tag);
+    if(!feature) throw new Error(`The font has no ${tag} feature.`);
+    if(!['off','keep','on'].includes(value)) throw new Error(`Unknown state: ${value}`);
+    // a required feature is always applied
+    state.features[tag]=feature.kind==='required'&&value==='on'?'keep':value;
+  }
+  for(const row of $$('.feature')){
+    const value=state.features[row.dataset.tag];
+    row.setAttribute('data-state',value);
+    $$('input',row).forEach(it=>it.checked=it.value===value);
+  }
+  settings();
+  change();
+};
+const showFeatures=()=>{
+  const {features}=state.info;
+  $('#features-field').hidden=!features.length;
+  $('#modifiers').hidden=!features.length&&!state.info.axes.length;
+  $('#features').replaceChildren(...features.map(({tag,name,kind})=>{
+    // it gives access to the alternates of all the other features, which are only useful in an editor
+    state.features[tag]=tag==='aalt'?'off':'keep';
+    return el('div',{class:'feature','data-tag':tag,role:'radiogroup','aria-label':name},
+      choice(`feature-${tag}`,[
+        {value:'off'},{value:'keep'},{value:'on',disabled:kind==='required'}
+      ],value=>setFeatures({[tag]:value})),
+      el('span',{class:'name'},el('code',{},tag),` ${name}`)
+    );
+  }));
+  setFeatures({});
+};
+
+/* subset */
+
+const stat=(name,value)=>$$(`[data-stat=${name}]`).forEach(it=>it.textContent=value);
+const fail=e=>{
+  if(typeof e!=='string') console.error(e);
+  $('.error').textContent=e?.message??`${e}`;
+};
+let controller;
+let timeout;
+let duration=0;
+let url;
+let pending=false;
+const waiting=[];
+/** Resolves when the subset matches the current choices. */
+const settled=()=>pending?new Promise(resolve=>waiting.push(resolve)):Promise.resolve();
+const settle=()=>{
+  pending=false;
+  document.body.removeAttribute('data-busy');
+  waiting.splice(0).forEach(it=>it());
+};
+const face=async(family,bytes)=>{
+  const it=new FontFace(family,bytes);
+  await it.load();
+  return it;
+};
+const show=async(result,scales,signal,final)=>{
+  const it=await face('__subset__',result.font);
+  if(signal.aborted) return;
+  document.fonts.add(it);
+  if(faces[1]) document.fonts.delete(faces[1]);
+  faces[1]=it;
+  state.subset=result;
+  state.scales=scales;
+  settings();
+  URL.revokeObjectURL(url);
+  url=URL.createObjectURL(new Blob([result.font],{type:'font/woff2'}));
+  const link=$('a[download]');
+  link.href=url;
+  link.download=`${state.info.family_name.trim().replace(/[^\p{L}\p{N}]+/gu,'_')}-subset.woff2`;
+  stat('size',`${final?'':'~'}${formatLength(result.size)}`);
+  const percent=100*(result.size/fontSize-1);
+  const saved=percent<-99?parseFloat(percent.toFixed(1)):Math.round(percent);
+  stat('saved',saved===0?'':`${saved<0?'−':'+'}${Math.abs(saved)}%`);
+  stat('characters',formatNumber(result.codepoint_count));
+  stat('glyphs',formatNumber(result.glyph_count));
+  document.body.setAttribute('data-ready','');
+  markGlyphs();
+};
+const clearSubset=()=>{
+  state.subset=null;
+  $('a[download]').removeAttribute('href');
+  ['size','saved','characters','glyphs'].forEach(it=>stat(it,'–'));
+};
+const update=async()=>{
+  controller?.abort();
+  controller=new AbortController();
+  const {signal}=controller;
+  $('.error').textContent='';
+  if(!state.selected.size){
+    // browsers don't load a font without any character
+    clearSubset();
+    fail('Select at least one character.');
+    return settle();
+  }
+  document.body.setAttribute('data-busy','');
+  const axes={};
+  const scales={};
+  const maps={};
+  for(const [tag,{pin,min,max}] of Object.entries(state.axes)){
+    const info=axisInfo(tag);
+    if(pin!==null) axes[tag]=pin;
+    else if(min>info.min||max<info.max) axes[tag]=rangeOf(tag);
+    if(isRemapped(tag)){
+      scales[tag]=scaleOf(tag);
+      maps[tag]=[rangeOf(tag),scales[tag]];
+    }
+  }
+  const {selected:codepoints,glyphs,features,hinting,license}=state;
+  try{
+    // the best compression is slow for big fonts
+    for(const quality of duration>1500?[4,11]:[11]){
+      const start=performance.now();
+      const result=await font.subset({codepoints,glyphs,axes,scales,features,hinting,license,quality},signal);
+      if(signal.aborted) return;
+      if(quality===11) duration=performance.now()-start;
+      await show(result,maps,signal,quality===11);
+      if(signal.aborted) return;
+    }
+  }catch(e){
+    if(signal.aborted) return;
+    clearSubset();
+    fail(e);
+  }
+  settle();
+};
+const change=()=>{
+  pending=true;
+  clearTimeout(timeout);
+  timeout=setTimeout(update,150);
+};
+/** Weight, width and slant of a font without axes. */
+const styleOf=sfnt=>{
+  const view=new DataView(sfnt.buffer,sfnt.byteOffset,sfnt.byteLength);
+  const count=view.getUint16(4);
+  for(let i=0;i<count;++i){
+    // OS/2
+    if(view.getUint32(12+16*i)!==0x4f532f32) continue;
+    const table=view.getUint32(20+16*i);
+    const selection=view.getUint16(table+62);
+    return {
+      weight:clamp(view.getUint16(table+4)||400,1,1000),
+      width:[50,62.5,75,87.5,100,112.5,125,150,200][view.getUint16(table+6)-1]??100,
+      style:selection&1?'italic':selection&0x200?'oblique':'normal'
+    };
+  }
+  return {weight:400,width:100,style:'normal'};
+};
+/** @param {string} [src] the font is embedded by default */
+const fontFace=async src=>{
+  const {subset,info:{family_name:family}}=state;
+  const frozen=Object.fromEntries(Object.entries(state.axes).filter(([,it])=>it.pin!==null).map(([tag,it])=>[tag,toDisplay(tag,it.pin)]));
+  // only what is left in the subset
+  const written=await openFont(subset.font);
+  written.close();
+  const font=styleOf(written.sfnt);
+  const range=(tag,min,max)=>{
+    const it=subset.axes.find(it=>it.tag===tag)??(tag in frozen?{min:frozen[tag],max:frozen[tag]}:null);
+    return it&&it.min>=min&&it.max<=max?[it.min,it.max]:null;
+  };
+  const values=(list,unit='')=>[...new Set(list.map(it=>`${round(it)}${unit}`))].join(' ');
+  const weight=range('wght',1,1000);
+  const width=range('wdth',0,Infinity);
+  const slant=range('slnt',-90,90)?.map(it=>-it).reverse();
+  const style=slant?.some(it=>round(it)!==0)?`oblique ${values(slant,'deg')}`:'ital' in frozen?frozen.ital<.5?'normal':'italic':font.style;
+  // the ones that don't have their own property
+  const described=new Set([weight&&'wght',width&&'wdth',slant&&'slnt']);
+  const others=subset.axes.filter(({tag})=>/^\w+$/.test(tag)&&!described.has(tag));
+  const features=written.info.features.filter(({tag,kind})=>/^\w+$/.test(tag)&&kind!=='required');
+  const stretch=values(width??[font.width],'%');
+  return [
+    '@font-face{',
+    `  font-family:'${family.trim().replace(/\s+/g,' ').replace(/['\\]/g,'\\$&')}';`,
+    `  font-weight:${values(weight??[font.weight])};`,
+    ...stretch==='100%'?[]:[`  font-stretch:${stretch};`],
+    `  font-style:${style};`,
+    `  unicode-range:${unicodeRange(subset.codepoints).replaceAll(' ','')};`,
+    // default values, to have something to edit
+    ...others.length?[`  /*font-variation-settings:${others.map(it=>`"${it.tag}" ${round(it.default)}`).join(',')};*/`]:[],
+    ...features.length?[`  /*font-feature-settings:${features.map(({tag,kind})=>`"${tag}" ${kind==='default'?1:0}`).join(',')};*/`]:[],
+    // at the end because it's really long
+    `  src:url(${src?JSON.stringify(src):`data:font/woff2;base64,${await base64(subset.font)}`}) format("woff2");`,
+    '}',''
+  ].join('\n');
+};
+/** @return {Promise<string>} name of the file */
+const downloadCss=async()=>{
+  await settled();
+  if(!state.subset) throw new Error('There is no subset.');
+  const name=$('a[download]').download.replace(/woff2$/,'css');
+  const href=URL.createObjectURL(new Blob([await fontFace()],{type:'text/css'}));
+  el('a',{href,download:name}).click();
+  setTimeout(()=>URL.revokeObjectURL(href),60000);
+  return name;
+};
+const setOptions=changes=>{
+  for(const name of ['hinting','license']){
+    if(typeof changes[name]!=='boolean') continue;
+    state[name]=$(`#${name}`).checked=changes[name];
+    if(state.info) change();
+  }
+};
+
+/* files */
+
+let opening;
+const open=async(blob,name=blob?.name)=>{
+  if(!blob) return false;
+  opening?.abort();
+  opening=new AbortController();
+  const {signal}=opening;
+  const spinner=setTimeout(()=>document.body.setAttribute('inert',''),100);
+  $('.error').textContent='';
+  let next;
+  try{
+    next=await openFont(new Uint8Array(await blob.arrayBuffer()),signal);
+    const original=await face('__font__',next.sfnt);
+    if(signal.aborted) return next.close();
+    clearTimeout(timeout);
+    controller?.abort();
+    font?.close();
+    font=next;
+    faces.forEach(it=>document.fonts.delete(it));
+    faces=[original];
+    document.fonts.add(original);
+    const {info}=font;
+    fontSize=blob.size;
+    duration=info.size>1e6?Infinity:0;
+    lazy.clear();
+    observer.disconnect();
+    hideZoom();
+    const supported=info.tables.flatMap(it=>expand(it.codepoints));
+    Object.assign(state,{
+      info,supported:new Set(supported),base:new Set(supported),additions:new Set(),exclusions:new Set(),languages:new Set(),lowercase:new Set(),selected:new Set(supported),glyphs:new Set(),axes:{},features:{},scales:{}
+    });
+    releaseTexts();
+    clearSubset();
+    document.body.removeAttribute('data-ready');
+    document.body.setAttribute('data-font','');
+    document.body.toggleAttribute('data-hinting',info.hinting);
+    stat('name',name??info.family_name);
+    stat('original-size',formatLength(fontSize));
+    showAxes();
+    showFeatures();
+    ['additions','exclusions'].forEach(it=>setText(it,[]));
+    showPickers();
+    showCharacters();
+    showGlyphs();
+    settings();
+    applySelection();
+    return true;
+  }catch(e){
+    next?.close();
+    if(!signal.aborted) fail(e);
+    return false;
+  }finally{
+    clearTimeout(spinner);
+    if(opening.signal===signal) document.body.removeAttribute('inert');
+  }
+};
+const examples=['asap-full','recursive-full','barlow-full','cascadia_code-full'];
+const load=async(url,name)=>{
+  const response=await fetch(url);
+  if(!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
+  return open(await response.blob(),name);
+};
+const example=(name=examples[Math.trunc(Math.random()*examples.length)])=>load(`/fonts/${name}.woff2`,`${name}.woff2`);
+
+/* events */
+
+preload().catch(()=>{});
+selectable($('#characters'),()=>state.selected,()=>[...state.supported],pickCharacters,applySelection);
+selectable($('#glyphs'),()=>state.glyphs,()=>unencoded,(ids,on)=>toggle(state.glyphs,ids,on),()=>{
+  $$('#glyphs .cell').forEach(it=>it.setAttribute('aria-checked',state.glyphs.has(+it.dataset.id)));
+  change();
+});
+dropdown('instances',()=>['Custom',...instanceNames()].map((name,i)=>{
+  const index=i?i-1:null;
+  return {name,current:index===instance,pick:()=>pickInstance(index)};
 }));
-document.body.addEventListener('dragover',e=>{
-  e.dataTransfer.dropEffect='copy';document.body.classList.add('dragover');
+$('#all-features').addEventListener('click',({target:{value}})=>{
+  if(value) setFeatures(Object.fromEntries(Object.keys(state.features).map(tag=>[tag,value])));
 });
-document.body.addEventListener('drop',async e=>{
-  const file=[...e.dataTransfer.files]?.[0];
-  await open(file);
+$$('[data-all],[data-clear]').forEach(it=>it.addEventListener('click',()=>{
+  const {all,clear}=it.dataset;
+  if(all==='languages'||clear==='languages') return setLanguages(Object.keys(letters),Boolean(all));
+  if(groups[all??clear]) return select(groups[all??clear],Boolean(all));
+  setText(clear,[]);
+  applySelection();
+}));
+$('#additions').addEventListener('input',e=>{
+  state.additions=new Set(readText.additions(e.target.value));
+  applySelection();
 });
-document.body.addEventListener('paste',async e=>{
+$('#exclusions').addEventListener('input',e=>{
+  state.exclusions=new Set(readText.exclusions(e.target.value));
+  applySelection();
+});
+$('#download-css').addEventListener('click',e=>{
+  const button=e.currentTarget;
+  button.disabled=true;
+  downloadCss().catch(fail).finally(()=>button.disabled=false);
+});
+$('#use-preview').addEventListener('click',()=>{
+  const list=codepointsOf($('#preview').innerText).filter(it=>it>=0x20);
+  if(!list.length) return;
+  // it's not an edit of the saved ones
+  releaseTexts();
+  state.base.clear();
+  state.languages.clear();
+  setText('exclusions',[]);
+  setText('additions',list);
+  applySelection();
+});
+const selected=$('#selected');
+selected.addEventListener('focus',showSelected);
+selected.addEventListener('blur',()=>{
+  selected.scrollTop=0;
+  showSelected();
+});
+selected.addEventListener('keydown',e=>{
+  if(e.key==='Escape') selected.blur();
+  if(e.key.toLowerCase()!=='a'||!(e.ctrlKey||e.metaKey)) return;
   e.preventDefault();
-  const blob=[...e.clipboardData.files]?.[0];
-  await open(blob);
+  getSelection().selectAllChildren(selected);
 });
-const uploader=document.querySelector('#file');
-uploader.addEventListener('change',async e=>{
+for(const name of ['hinting','license']) $(`#${name}`).addEventListener('change',e=>setOptions({[name]:e.target.checked}));
+const resize=value=>{
+  const size=$('#size');
+  size.value=value;
+  document.documentElement.style.setProperty('--size',size.value/100);
+  $('#size-value').textContent=`${size.value}%`;
+};
+$('#size').addEventListener('input',e=>resize(e.target.value));
+// browsers keep the values when the page is reloaded
+resize(100);
+$('#example').addEventListener('click',()=>example().catch(fail));
+$('#example').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
   e.preventDefault();
-  const file=[...uploader.files]?.[0];
-  console.log(file);
-  await open(file);
+  e.target.click();
 });
+$('#file').addEventListener('change',e=>{
+  open(e.target.files[0]);
+  e.target.value='';
+});
+const body=document.body;
+['dragenter','dragleave','drop'].forEach(type=>body.addEventListener(type,e=>{
+  if(type==='drop'&&!e.dataTransfer.files.length) return;
+  e.preventDefault();e.stopPropagation();
+  body.classList.remove('dragover');
+}));
+body.addEventListener('dragover',e=>{
+  if(!e.dataTransfer.types.includes('Files')) return;
+  e.preventDefault();e.stopPropagation();
+  e.dataTransfer.dropEffect='copy';
+  body.classList.add('dragover');
+});
+body.addEventListener('drop',e=>open(e.dataTransfer.files[0]));
+addEventListener('paste',e=>{
+  const file=e.clipboardData.files[0];
+  if(!file) return;
+  e.preventDefault();
+  open(file);
+});
+
+/* WebMCP: the same actions for the agent of the browser */
+
+const needFont=()=>{
+  if(!state.info) throw new Error('No font is loaded, use open_font first.');
+};
+const choices=()=>({
+  selected_characters:state.selected.size,additions:format(state.additions),exclusions:format(state.exclusions),
+  axes:Object.fromEntries(Object.entries(state.axes).map(([tag,{value,min,max,pin,scale}])=>[tag,{
+    preview:value,...pin===null?{limit:[min,max]}:{freeze:pin},...scale?{new_bounds:scale}:{}
+  }])),
+  features:state.features,hinting:state.hinting,license:state.license
+});
+/** Waits for the subset, and describes it. */
+const report=async()=>{
+  await settled();
+  const {subset}=state;
+  if(!subset) throw new Error($('.error').textContent||'There is no subset.');
+  return {
+    original_size:fontSize,subset_size:subset.size,characters:subset.codepoint_count,glyphs:subset.glyph_count,axes:subset.axes
+  };
+};
+const base64=async bytes=>{
+  const {promise,resolve,reject}=Promise.withResolvers();
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result.substring(reader.result.indexOf(',')+1));
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(new Blob([bytes]));
+  return promise;
+};
+const object=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
+const text=description=>({type:'string',description});
+const number=description=>({type:'number',description});
+const oneOf=(values,description)=>({type:'string',enum:values,description});
+const read={readOnlyHint:true,untrustedContentHint:true};
+const tools=[
+  {
+    name:'open_font',title:'Open a font',
+    description:'Opens a ttf, otf, ttc, woff or woff2 font in the page, with everything selected. Replaces the current font. Give either url or example. The user can also select a file in the page.',
+    inputSchema:object({
+      url:text('https url of the font. The server has to allow cross-origin requests.'),
+      example:oneOf(examples,'One of the fonts of this website.')
+    }),
+    execute:async({url,example:name})=>{
+      if(!url===!name) throw new Error('Give either url or example.');
+      if(name&&!examples.includes(name)) throw new Error(`Unknown example: ${name}`);
+      const {href,protocol,pathname}=name?{}:new URL(url,location.href);
+      if(!name&&protocol!=='https:') throw new Error('Only https urls are supported.');
+      const done=name?await example(name):await load(href,decodeURIComponent(pathname.split('/').at(-1)));
+      if(!done) throw new Error($('.error').textContent||'Could not open the font.');
+      return info();
+    }
+  },
+  {
+    name:'get_font_info',title:'Describe the font',annotations:read,
+    description:'Describes the font that is open: variation axes, OpenType features, unicode blocks, sets of characters and languages it supports, and what is currently selected.',
+    inputSchema:object({}),
+    execute:()=>info()
+  },
+  {
+    name:'list_characters',title:'List characters',annotations:read,
+    description:'Lists the characters of the font with their unicode names, and whether they are kept.',
+    inputSchema:object({
+      search:text('Only the characters whose name contains this text.'),
+      range:text('Only the characters in this css unicode-range, for example U+370-3FF.'),
+      limit:number('Maximum number of characters, 200 by default.')
+    }),
+    execute:async({search='',range,limit=200})=>{
+      needFont();
+      const list=range?parse(/^\s*U\+/i.test(range)?range:`U+${range}`):[...state.supported];
+      const query=search.toUpperCase();
+      const found=[];
+      // the names are only available for ranges
+      const cache=new Map();
+      let total=0;
+      for(const it of list){
+        const page=it>>8;
+        if(!cache.has(page)) cache.set(page,await font.names(page<<8,(page+1)<<8));
+        const name=cache.get(page).get(it)??'';
+        if(!name.includes(query)) continue;
+        if(++total<=limit) found.push({character:String.fromCodePoint(it),codepoint:`U+${hex(it)}`,name,kept:state.selected.has(it)});
+      }
+      return {total,characters:found};
+    }
+  },
+  {
+    name:'select_characters',title:'Select characters',
+    description:'Changes which characters are kept in the subset. The characters of all the parameters are combined, and the ones that are not in the font are ignored. The space is kept when there would be nothing left.',
+    inputSchema:object({
+      action:oneOf(['only','add','remove'],'only: keep these characters and nothing else.'),
+      all:{type:'boolean',description:'All the characters of the font.'},
+      sets:{type:'array',items:{type:'string',enum:Object.keys(sets)}},
+      languages:{type:'array',items:{type:'string',enum:Object.keys(languages)},description:'Letters used by the language that are not in the Basic Latin set.'},
+      case:oneOf(['lower','both'],'Letters to use for the languages, both by default.'),
+      text:text('Every character of this text.'),
+      range:text('css unicode-range, for example U+20-7E,U+A0.')
+    },['action']),
+    execute:async({action,all,sets:names=[],languages:list=[],case:letterCase='both',text='',range=''})=>{
+      needFont();
+      if(!['only','add','remove'].includes(action)) throw new Error(`Unknown action: ${action}`);
+      const unknown=[...names.filter(it=>!sets[it]),...list.filter(it=>!languages[it])];
+      if(unknown.length) throw new Error(`Unknown sets or languages: ${unknown.join()}`);
+      const codepoints=[
+        ...all?state.supported:[],...names.flatMap(it=>expand(sets[it])),...list.flatMap(it=>languageSets(it)[letterCase==='lower'?'lower':'both']),
+        ...codepointsOf(text),...range?parse(/^\s*U\+/i.test(range)?range:`U+${range}`):[]
+      ].filter(it=>state.supported.has(it));
+      if(action==='only'){
+        releaseTexts();
+        state.base.clear();
+        state.languages.clear();
+        setText('additions',[]);
+        setText('exclusions',[]);
+      }
+      pickCharacters(codepoints,action!=='remove');
+      for(const it of list.filter(it=>letters[it])){
+        if(action==='remove') state.languages.delete(it);
+        else if(letterCase!=='lower'||lowercaseOnly.has(it)){
+          state.languages.add(it);
+          toggle(state.lowercase,[it],letterCase==='lower');
+        }
+      }
+      applySelection();
+      return report();
+    }
+  },
+  {
+    name:'set_axes',title:'Change the axes',
+    description:'Limits, freezes or remaps the variation axes of the font, and sets the values used by the preview. What is not in the parameters doesn\'t change. The values are in the original scale of the font, except for new_bounds.',
+    inputSchema:object({axes:{type:'array',items:object({
+      tag:text('Tag of the axis, for example wght.'),
+      preview:number('Value used by the preview.'),
+      limit:{type:'array',items:{type:'number'},description:'Minimum and maximum values to keep. An empty array removes the limits.'},
+      freeze:{type:['number','null'],description:'Removes the axis from the subset, and uses this value. null keeps the axis.'},
+      new_bounds:{type:'array',items:{type:'number'},description:'New values for the minimum and the maximum of the whole axis, everything in between follows. An empty array goes back to the original scale.'}
+    },['tag'])}},['axes']),
+    execute:async({axes})=>{
+      needFont();
+      const pair=(name,it)=>{
+        if(it.length!==0&&(it.length!==2||it[0]>=it[1])) throw new Error(`${name} needs 2 values: minimum, maximum.`);
+        return it.length?it:[null,null];
+      };
+      setAxes(Object.fromEntries(axes.map(({tag,preview,limit,freeze,new_bounds:bounds})=>{
+        const it={};
+        if(preview!==undefined) it.value=preview;
+        if(freeze!==undefined) it.pin=freeze;
+        if(limit) [it.min,it.max]=pair('limit',limit);
+        if(bounds) it.scale=pair('new_bounds',bounds)[0]===null?null:bounds;
+        return [tag,it];
+      })));
+      return report();
+    }
+  },
+  {
+    name:'set_features',title:'Change the features',
+    description:'Changes what happens to the OpenType features. keep: still available with font-feature-settings. off: removed. on: always applied, the alternate glyphs replace the original ones.',
+    inputSchema:object({features:{type:'array',items:object({
+      tag:text('Tag of the feature, for example ss01, or * for all of them.'),state:oneOf(['off','keep','on'])
+    },['tag','state'])}},['features']),
+    execute:async({features})=>{
+      needFont();
+      setFeatures(Object.fromEntries(features.flatMap(({tag,state:it})=>tag==='*'?Object.keys(state.features).map(tag=>[tag,it]):[[tag,it]])));
+      return report();
+    }
+  },
+  {
+    name:'set_options',title:'Change the options and the preview',
+    description:'Keeps or removes the hinting instructions and the license, and changes the text and the size of the preview.',
+    inputSchema:object({
+      hinting:{type:'boolean'},license:{type:'boolean'},preview_text:text('Text displayed in the preview.'),
+      preview_size:number('Size of the preview text, from 50 to 150.')
+    }),
+    execute:async({preview_text:preview,preview_size:size,...options})=>{
+      needFont();
+      if(preview!==undefined) $('#preview').textContent=preview;
+      if(size!==undefined) resize(size);
+      setOptions(options);
+      return report();
+    }
+  },
+  {
+    name:'get_subset',title:'Get the subset',annotations:read,
+    description:'Returns the size and the content of the subset, and optionally the css to use it or the woff2 file encoded as base64.',
+    inputSchema:object({include:oneOf(['css','base64'],'base64 is as big as the font.')}),
+    execute:async({include})=>{
+      needFont();
+      const result=await report();
+      if(include==='base64') result.base64=await base64(state.subset.font);
+      if(include==='css') result.css=await fontFace($('a[download]').download);
+      return result;
+    }
+  },
+  {
+    name:'download_subset',title:'Download the subset',
+    description:'Saves the subset in the downloads of the user, as a woff2 file or as a css file with the font embedded in a font-face rule.',
+    inputSchema:object({format:oneOf(['woff2','css'],'woff2 by default.')}),
+    execute:async({format='woff2'})=>{
+      needFont();
+      const result=await report();
+      if(format==='css') return {...result,file:await downloadCss()};
+      const link=$('a[download]');
+      link.click();
+      return {...result,file:link.download};
+    }
+  }
+];
+const info=async()=>{
+  needFont();
+  await settled();
+  const {info:it,supported}=state;
+  return {
+    family:it.family_name,size:fontSize,characters:it.codepoint_count,glyphs:it.glyph_count,
+    axes:it.axes.map(({tag,name,min,max,default:value})=>({tag,name,min,default:value,max})),
+    can_limit_axes:it.limits,
+    features:it.features.map(({tag,name})=>({tag,name})),
+    blocks:it.tables.map(({name,count,codepoints})=>({name:titleCase(name),characters:count,range:unicodeRange(codepoints)})),
+    sets:Object.keys(sets).filter(it=>sets[it].some(([a,b])=>[...supported].some(it=>it>=a&&it<=b))),
+    languages:Object.keys(languages).filter(it=>languageSets(it).lower.every(it=>supported.has(it))),
+    selection:choices(),subset_size:state.subset?.size
+  };
+};
+const register=async()=>{
+  for(const {name,title,description,inputSchema,annotations,execute:run} of tools){
+    // the agent doesn't get the message of the errors that are thrown
+    const execute=async input=>{
+      try{
+        return await run(input??{});
+      }catch(e){
+        return {error:e.message};
+      }
+    };
+    // the specification moved to window.toolManager, but the first versions of chrome have document.modelContext
+    if(window.toolManager) await window.toolManager.registerTool({
+      name,execute,naturalLanguageProperties:{title,description,inputSchema,outputSchema:{type:'object'},...annotations?{annotations}:{}}
+    });
+    else await document.modelContext?.registerTool({name,title,description,inputSchema,execute,...annotations?{annotations}:{}});
+  }
+};
+register().catch(console.error);
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Font Subsetter",
-  "url": "https://www.couique.com/font",
+  "url": "https://www.couique.com/font-subsetter",
   "description": "Remove unwanted glyphs, axes and features from a font before converting it to woff2.",
   "applicationCategory": "UtilitiesApplication",
   "browserRequirements": "Requires JavaScript.",
